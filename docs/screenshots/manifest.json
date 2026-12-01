@@ -1,0 +1,180 @@
+{
+    "schemaVersion":  1,
+    "capturedOn":  "2026-12-01",
+    "kind":  "native-menu-capture",
+    "renderer":  "Aura.dev CMenu with Dear ImGui and native Direct3D 9",
+    "captureSource":  "tests/ui/main.cpp::Capture",
+    "sourceDirectory":  "artifacts/tests/ui/tracers-screenshots",
+    "gameSession":  false,
+    "previewData":  "Demonstration entities and fixture runtime states; no live game session",
+    "modified":  false,
+    "notes":  [
+                  "Original PNG bytes copied without cropping, resizing, retouching or generated overlays.",
+                  "Vehicle/player Chams and Glow in the menu preview are approximations of the game effects.",
+                  "tracers-additive.png includes a separate native additive test ray along the bottom edge.",
+                  "The script-library capture deliberately shows unavailable runtimes and advisory missing dependencies."
+              ],
+    "files":  [
+                  {
+                      "file":  "aim-activation.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  103107,
+                      "sha256":  "BBD20D766AD8262A51AA1F3D35158E0B106C0013CD5ACA296B32BA03F83D4547"
+                  },
+                  {
+                      "file":  "aim-preview.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  105800,
+                      "sha256":  "E1CD2213BD6FFBD0071753F8BF5F0255F7728A778DDE770CE8738276991797D3"
+                  },
+                  {
+                      "file":  "aim-selection.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  109948,
+                      "sha256":  "E0170609A2C379604875AF82475AC4D3BBF91F19AE17A0280B26E21A76822A30"
+                  },
+                  {
+                      "file":  "interface.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  55198,
+                      "sha256":  "DA8ECC1390503412FA838A723428194331590C05A48D5A69C9BD9020FCFC2427"
+                  },
+                  {
+                      "file":  "menu-800x600-ru.png",
+                      "width":  800,
+                      "height":  600,
+                      "bytes":  65562,
+                      "sha256":  "38802F49C0F7D5FA2D7A87E16CDAC78A026B7F86810DAEEDE3E9DA1A70C51D46"
+                  },
+                  {
+                      "file":  "menu-day.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  115990,
+                      "sha256":  "C71F259B440AD69B0C33C7676ED40F2AEB3EFACACF9FF26F3DFEFDA60C88B659"
+                  },
+                  {
+                      "file":  "menu-night-ru.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  114997,
+                      "sha256":  "C78029791CA285D1845C7CB540E897FBDFDA59932C6B7B951016EF61887998FA"
+                  },
+                  {
+                      "file":  "objects.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  120906,
+                      "sha256":  "81AB2F5424F0EF00E61FA88967C4DC8A7E255522D1EFB8DB4B158E7021827171"
+                  },
+                  {
+                      "file":  "quarter-bars.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  115993,
+                      "sha256":  "76D5734E672C23506758CF22AF1B6A269C76D6E5919920EC93834C6461B27593"
+                  },
+                  {
+                      "file":  "radar-2d.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  108080,
+                      "sha256":  "21417557B6376A96106A82DDCF9B75B4450265401A34758833A0A37C92F55A95"
+                  },
+                  {
+                      "file":  "radar-labels.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  99016,
+                      "sha256":  "29F06F9F1CB71393B8DF9F3BA077353C8BEF56BB7C52209FEBFE3D966CE5ECA1"
+                  },
+                  {
+                      "file":  "script-library.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  83567,
+                      "sha256":  "F299CA7B0DD12F0232C018EA1924826F6AC2DFC234CBD2139D70D5669658B782"
+                  },
+                  {
+                      "file":  "tracers-800x600-ru.png",
+                      "width":  800,
+                      "height":  600,
+                      "bytes":  64148,
+                      "sha256":  "560A138346AA9131B38679FF2CD866DCE29E04C787AB01709223B5E6D202ED9A"
+                  },
+                  {
+                      "file":  "tracers-additive.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  86592,
+                      "sha256":  "0C921CEF930E33063F367DA5858C7D342E38450ECA9724414585D4A4C5194564"
+                  },
+                  {
+                      "file":  "tracers-pulse.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  93792,
+                      "sha256":  "AA351E8DE9AAF22C9F13C25A74BA4D108C1833975505F256E769BDDAB37F2E20"
+                  },
+                  {
+                      "file":  "tracers-sources.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  100531,
+                      "sha256":  "BB019216B6761541DB51551E4B46BC7FFE3EEF05B77F9C0F809AA824BEE6307C"
+                  },
+                  {
+                      "file":  "vehicle-800x600-ru.png",
+                      "width":  800,
+                      "height":  600,
+                      "bytes":  81329,
+                      "sha256":  "D84CC9754C49848A1C619C8F2A24918DC977DD56F64D4B3CD26815148F2CBC5D"
+                  },
+                  {
+                      "file":  "vehicle-effects.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  153779,
+                      "sha256":  "14D15CDB04A2B267CF84013D1B2DF94C9BEDE77EA9B7803349B1DFC01C70A439"
+                  },
+                  {
+                      "file":  "vehicle-preview.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  142604,
+                      "sha256":  "768465D55D39BBE8A9952242AED95FDE2468411762931560A99F5353D1D61C49"
+                  },
+                  {
+                      "file":  "watermark.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  15956,
+                      "sha256":  "33E9640516DCDE75852F4C64B4B686685C8AD9370C5C00064B2D5E43C4B6F0EA"
+                  },
+                  {
+                      "file":  "watermark-800x600-ru.png",
+                      "width":  800,
+                      "height":  600,
+                      "bytes":  14645,
+                      "sha256":  "E3AAA84EE53BCDAFCC66B442AF111EFCF0471373B0E50E1C154A5863C820BB49"
+                  },
+                  {
+                      "file":  "watermark-fields.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  62282,
+                      "sha256":  "DF710A30A99FD461F3240B0E14E98414AA44B1AAD5092904FA654393EC8BEEA5"
+                  },
+                  {
+                      "file":  "weapon-card.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  105871,
+                      "sha256":  "04A44D31A233C5DE074EBBB60B46EA6EF59AC842D2979F3CD297272987EEBF17"
+                  }
+              ]
+}

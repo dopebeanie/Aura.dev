@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "autoEnable": false,
+  "scripts": [
+    { "file": "ammo-render.lua", "name": "Ammo Render", "runtime": "MoonLoader 0.26 (LuaJIT)", "modules": ["encoding", "mimgui"], "format": "compiled LuaJIT bytecode", "sha256": "AB78CC3309519849EE9FE0E1A521C0C365B08DFDB739B8086F2701983E1870CD" },
+    { "file": "aura-render.lua", "name": "Aura Render", "runtime": "MoonLoader 0.26", "modules": ["encoding", "imgui", "inicfg", "vkeys"], "format": "original CP1251 Lua source", "sha256": "F44DEB88D34F8CBD07B310BF9E729471C328886E27A73C949B1A27A898715444" },
+    { "file": "UnoccupiedCarTP.cs", "name": "UnoccupiedCarTP", "runtime": "CLEO 5 managed API", "format": "encrypted CLEO bytecode; internal opcode requirements cannot be inferred", "sha256": "2D3A4642F92A94E6817C9199D52C934F4AEDE8CBC4C24A9EC1887E1C7BDEAE94" }
+  ]
+}
