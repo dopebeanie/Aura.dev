@@ -2,7 +2,7 @@
   <img src="assets/brand/aura.png" alt="Логотип Aura.dev" width="88">
   <h1>Aura.dev</h1>
   <p><strong>Твой стиль. Твоя конфигурация. Твой San Andreas.</strong></p>
-  <p>ASI-чит для GTA: San Andreas / SA-MP с настраиваемыми системами прицеливания, ESP, визуальными эффектами и библиотекой скриптов.</p>
+  <p>DLL/ASI-чит для GTA: San Andreas / SA-MP с настраиваемыми системами прицеливания, ESP, визуальными эффектами и библиотекой скриптов.</p>
   <p><strong>Windows · x86 · DirectX 9 · RU / EN · Day / Night</strong></p>
   <p><a href="#features">Возможности</a> · <a href="#gallery">Снимки интерфейса</a> · <a href="#installation">Установка</a> · <a href="#build">Сборка</a> · <a href="README-WEBSITE-AGENT.md">Задание на сайт</a></p>
 </div>
