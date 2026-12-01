@@ -1,0 +1,98 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Aura.dev · Lua API and MoonLoader"><title>Aura.dev · Lua API and MoonLoader</title><link rel="icon" href="/media/aura.png" type="image/png"><link rel="stylesheet" href="/docs.css"><script>try{const t=localStorage.getItem('aura.website.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script></head><body><header class="docs-bar"><a class="docs-brand" href="/en/">AURA.DEV</a><a href="/en/">← Back to the website</a></header><main class="docs-main"><p class="docs-source">Original project documentation in English. The website content is localized separately.</p><article><h1 id="auradev-lua-api-and-moonloader-026-compatibility">Aura.dev Lua API and MoonLoader 0.26 compatibility</h1>
+<h2 id="runtime-and-installation">Runtime and installation</h2>
+<p>Aura.dev uses <strong>the installed MoonLoader runtime</strong>; it does not bundle LuaJIT, ship <code>lua51.dll</code>, or reimplement MoonLoader. The compatibility target is the publicly documented <strong>MoonLoader 0.26 line</strong>, with <strong>v.026.5-beta</strong> as the reference build because it is the last <code>.026</code> build listed in the public MoonLoader change history. MoonLoader 0.26.5-beta is present in the test installation, but Aura.dev has not been loaded into GTA:SA there; binary/runtime integration remains unverified.</p>
+<p>Install the official MoonLoader 0.26 distribution with its usual ASI loader and runtime. Copy <code>moonloader/AuraDevBridge.lua</code> from this repository into the GTA game&#39;s existing <code>moonloader/</code> folder, then restart the game. Aura.dev scripts are kept in:</p>
+<pre><code class="language-text">&lt;GTA SA game directory&gt;/Aura.dev/lua/
+</code></pre>
+<p>This intentionally does <strong>not</strong> scan or auto-load all files in <code>&lt;game&gt;/moonloader/</code>. The bridge accepts only explicit enable, disable, and reload requests from the Aura.dev manager and sends the requests to the installed MoonLoader script manager. Use the menu&#39;s Refresh and script controls to discover and manage <code>.lua</code>, <code>.lu</code> and <code>.luac</code> files. Discovery and command routing support these extensions; compiled bytecode still has to match the installed LuaJIT build.</p>
+<p>The bridge writes a small tab-separated command/status exchange under <code>&lt;game&gt;/Aura.dev/bridge/</code> and keeps the latest script log under <code>&lt;game&gt;/Aura.dev/logs/lua.log</code>. The native manager validates relative <code>.lua</code> paths before sending a command. No Lua runtime is implemented in the ASI.</p>
+<h2 id="script-library-and-bridge-13">Script library and bridge 1.3</h2>
+<p>The Scripts tab includes search, runtime/bundled filters, per-script states, known missing modules, and the last error/log. Bundled script resources are extracted only when the destination does not already exist. <code>ammo-render.lua</code> and <code>aura-render.lua</code> retain their original bytes and stay disabled until explicitly enabled; the former is compiled LuaJIT bytecode despite its <code>.lua</code> extension. File discovery does not establish compatibility with a particular LuaJIT build. Known module requirements and SHA-256 hashes are recorded in <code>assets/scripts/manifest.json</code>.</p>
+<p>Bridge 1.3 uses the same protocol as 1.2: <code>READY&lt;TAB&gt;version&lt;TAB&gt;bridge-session</code>. Native commands use <code>command-id&lt;TAB&gt;action&lt;TAB&gt;relative-path&lt;TAB&gt;bridge-session</code>; refresh uses an empty relative path. Each command ID has a native process/session prefix. The bridge rejects commands for earlier bridge sessions and remembers recent acknowledgements so retries do not repeat a reload. The native manager matches the published command ID before releasing a pending operation, cancels outstanding operations when the bridge session changes, and clears a pending operation with an error after ten seconds without confirmation. A timeout does not establish whether a previously published operation ran; inspect the bridge log and current state before retrying. Update the ASI and bridge together, then restart the game.</p>
+<p>Version 1.3 converts UTF-8 command filenames to the Windows codepage expected by MoonLoader&#39;s file/script API and converts native paths/messages back for the menu, when LuaJIT FFI is available. Names must be representable in the active Windows codepage. Load errors persist in later status snapshots and repeated identical errors do not repeatedly append to the native log. Known-module file checks include <code>.luac</code> and <code>init.luac</code> and are advisory: custom <code>package.path</code>, <code>package.cpath</code> or preloaded modules may resolve a module that a file scan does not find. Actual errors from the installed loader remain authoritative.</p>
+<p>The supplied Aura Render script requires <code>inicfg</code>, which was absent from the local installation. <code>moonloader/lib/inicfg.lua</code> is a project-owned Lua 5.1 helper implementing defaults/section parsing, typed values, escaping and checked save/replacement. The installer copies it only when no existing INI module is found; supplied scripts and existing module files are not edited. Other third-party modules/opcodes are still separate requirements. The bridge&#39;s own <code>package.path</code> belongs to its Lua state and does not guarantee a search-path change inside independently loaded MoonLoader scripts.</p>
+<p>The standalone UI harness executes the actual bridge through an installed Lua 5.1-compatible DLL when <code>AURA_TEST_LUA51</code> is set. Its MoonLoader APIs are mocked: these tests cover spaced paths, enable/disable/reload, duplicate and stale commands, invalid paths, dependency failures and recovery. Native-manager tests cover session changes, unrelated acknowledgements and timeout handling. These checks do not verify MoonLoader&#39;s scheduler, event delivery or actual script compatibility in GTA:SA.</p>
+<h2 id="optional-managed-cleo-scripts">Optional managed CLEO scripts</h2>
+<p>The same library discovers <code>.cs</code> files under <code>&lt;game&gt;/Aura.dev/cleo/</code>. Its baseline runtime is an already-loaded <strong>CLEO 4</strong>, including older CLEO 4.1 builds. Enable, Disable and Reload use CLEO 4&#39;s native <code>0A92</code>/<code>0A93</code> opcodes through GTA&#39;s script dispatcher; upgrading to CLEO 5 is not required. CLEO 5&#39;s exported management API remains an optional alternative. Aura.dev neither loads nor replaces CLEO, and a missing/unsupported runtime leaves the controls unavailable. The supplied encrypted <code>UnoccupiedCarTP.cs</code> is extracted unchanged into <code>cleo/bundled/</code> and stays disabled by default. Its internal opcode/plugin requirements cannot be inferred from the encrypted file, and it has not been executed in-game here. See <a href="/docs/cleo-runtime.html">CLEO runtime integration</a> for compatibility details and the in-game checklist.</p>
+<h2 id="minimal-auradev-script">Minimal Aura.dev script</h2>
+<pre><code class="language-lua">script_name(&#39;Aura.dev Hello&#39;)
+script_author(&#39;Example&#39;)
+script_version(&#39;1.0&#39;)
+
+function main()
+    print(&#39;[Aura.dev] &#39; .. thisScript().name .. &#39; is running&#39;)
+    while true do
+        wait(1000)
+    end
+end
+
+function onScriptTerminate(scriptObject, quitGame)
+    if scriptObject == thisScript() then
+        print(&#39;[Aura.dev] Script stopped&#39;)
+    end
+end
+</code></pre>
+<p>See <code>samples/lua/</code> for standalone examples and <code>tests/lua/</code> for intentionally manual in-game smoke tests.</p>
+<h2 id="supported-moonloader-surface">Supported MoonLoader surface</h2>
+<p>The following names and patterns are the compatibility target provided by the genuine MoonLoader loader, not functions reimplemented by Aura.dev. Any additional game-mod APIs remain dependent on the installed MoonLoader release and extensions.</p>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Documented Aura.dev subset</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entry point</td>
+<td><code>main()</code>; an active script must yield with <code>wait(...)</code> instead of busy-looping.</td>
+</tr>
+<tr>
+<td>Yield and scheduler</td>
+<td><code>wait(milliseconds)</code> inside a MoonLoader-managed script/thread. Use non-negative delays; <code>wait(0)</code> yields to the next update.</td>
+</tr>
+<tr>
+<td>Metadata</td>
+<td>Top-level <code>script_name(string)</code>, <code>script_author(string)</code>, <code>script_version(string)</code>, <code>script_description(string)</code>.</td>
+</tr>
+<tr>
+<td>Current script</td>
+<td><code>thisScript()</code>, including the documented name, path, version, frozen state, and script-object <code>:reload()</code> / <code>:unload()</code> lifecycle methods where available.</td>
+</tr>
+<tr>
+<td>Logging</td>
+<td><code>print(...)</code>; the Aura.dev bridge forwards MoonLoader script-message/system-message events to the manager and <code>logs/lua.log</code>.</td>
+</tr>
+<tr>
+<td>Module loading</td>
+<td>Standard MoonLoader <code>require(...)</code> for modules available through the current MoonLoader/module search path. The bridge adds the Aura.dev Lua directory and <code>?/init.lua</code> to <code>package.path</code>.</td>
+</tr>
+<tr>
+<td>Lifecycle events</td>
+<td><code>onScriptLoad(scriptObject)</code>, <code>onScriptTerminate(scriptObject, quitGame)</code>, <code>onScriptMessage(message, scriptObject)</code>, and <code>onSystemMessage(message, type, scriptObject)</code> through the MoonLoader event dispatcher.</td>
+</tr>
+<tr>
+<td>File discovery/loading</td>
+<td>Aura.dev native <code>.lua</code> files are discovered in the dedicated Aura.dev Lua directory. The bridge loads them through MoonLoader&#39;s <code>script.load(path)</code> and manages loaded scripts with MoonLoader&#39;s <code>script.list()</code> and the script-object <code>:reload()</code> / <code>:unload()</code> interfaces.</td>
+</tr>
+</tbody></table>
+<p>The exact list is intentionally limited: compatibility is asserted only for the documented <code>.026</code> core above, and no SA-MP API is part of the Aura.dev API. Availability of optional MoonLoader functions or libraries varies by installation.</p>
+<h2 id="explicitly-unsupported-or-unverified">Explicitly unsupported or unverified</h2>
+<ul>
+<li>SA-MP, RakNet, SAMPFUNCS, multiplayer packet/RPC, client anti-cheat, and multiplayer script APIs are not part of this documented Aura.dev Lua surface.</li>
+<li><code>imgui</code>/mimgui and MoonLoader ImGui rendering integrations are not included or promised; Aura.dev&#39;s DX9 menu and MoonLoader drawing stacks are separate renderers.</li>
+<li><code>ffi</code>, <code>mem</code>, raw process memory and arbitrary native hooks are not included as supported Aura.dev APIs. Other installed modules may independently expose them; Aura.dev does not adapt or verify those extensions.</li>
+<li><code>.lu</code>/<code>.luac</code> files are discovered and passed to MoonLoader, but compatibility of arbitrary compiled scripts is unverified. Compiled LuaJIT bytecode is coupled to a particular LuaJIT/runtime build; source <code>.lua</code> files are preferred when available.</li>
+<li>Undocumented globals, third-party MoonLoader libraries and features beyond the enumerated subset are not tested or guaranteed.</li>
+</ul>
+<h2 id="security-and-filesystem-limitation">Security and filesystem limitation</h2>
+<p><strong>MoonLoader 0.26 does not provide a security sandbox for loaded scripts.</strong> A script loaded by the real MoonLoader runs inside the game process with that process&#39;s Windows-user privileges. It may access standard Lua file/process APIs and any installed FFI/native modules. Putting a script under <code>Aura.dev/lua/</code>, validating its command path, catching menu-side script errors, or limiting the documented API does <strong>not</strong> technically prevent that script from writing to arbitrary paths or accessing the rest of the process. The bridge intentionally does not monkey-patch global libraries or claim to sandbox MoonLoader.</p>
+<p>Therefore, the requirement that Lua file access be technically confined to an Aura.dev directory is <strong>not satisfied</strong> by this real-runtime adapter. Only load scripts you trust. Achieving actual process-level containment would require a different runtime/security architecture and would no longer be unmodified MoonLoader 0.26 script execution; this implementation does not claim otherwise.</p>
+<p>The manager catches bridge commands and reports MoonLoader error/system-message events where MoonLoader exposes them. It cannot guarantee recovery from a native crash, process-wide LuaJIT fault, external plugin fault, or a failure within MoonLoader itself. Per-script isolation and reload/error behavior must be exercised in a real game before they can be claimed verified.</p>
+<h2 id="public-references">Public references</h2>
+<ul>
+<li><a href="https://wiki.blast.hk/moonloader/scripting-api">MoonLoader scripting API</a></li>
+<li><a href="https://blast.hk/wiki/lua:luascript">MoonLoader <code>LuaScript</code> class</a></li>
+<li><a href="https://wiki.blast.hk/moonloader/events">MoonLoader lifecycle events</a></li>
+<li><a href="https://blast.hk/wiki/moonloader:changelog">MoonLoader version history</a></li>
+</ul>
+</article></main></body></html>

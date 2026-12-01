@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# No public domain has been configured; no sitemap URL is assumed.

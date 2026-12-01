@@ -28,7 +28,7 @@ The standalone UI harness executes the actual bridge through an installed Lua 5.
 
 ## Optional managed CLEO scripts
 
-The same library discovers `.cs` files under `<game>/Aura.dev/cleo/` and uses an already-loaded CLEO 5 runtime's script-management exports for start/stop. It neither loads nor replaces CLEO. Missing runtimes, CLEO 4 and runtimes lacking the required exports leave the controls unavailable. The supplied encrypted `UnoccupiedCarTP.cs` is extracted unchanged into `cleo/bundled/` and stays disabled by default. Its internal opcode/plugin requirements cannot be inferred from the encrypted file, and it has not been executed in-game here.
+The same library discovers `.cs` files under `<game>/Aura.dev/cleo/`. Its baseline runtime is an already-loaded **CLEO 4**, including older CLEO 4.1 builds. Enable, Disable and Reload use CLEO 4's native `0A92`/`0A93` opcodes through GTA's script dispatcher; upgrading to CLEO 5 is not required. CLEO 5's exported management API remains an optional alternative. Aura.dev neither loads nor replaces CLEO, and a missing/unsupported runtime leaves the controls unavailable. The supplied encrypted `UnoccupiedCarTP.cs` is extracted unchanged into `cleo/bundled/` and stays disabled by default. Its internal opcode/plugin requirements cannot be inferred from the encrypted file, and it has not been executed in-game here. See [CLEO runtime integration](cleo-runtime.md) for compatibility details and the in-game checklist.
 
 ## Minimal Aura.dev script
 

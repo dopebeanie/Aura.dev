@@ -1,0 +1,12 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Aura.dev · Manual Lua smoke tests"><title>Aura.dev · Manual Lua smoke tests</title><link rel="icon" href="/media/aura.png" type="image/png"><link rel="stylesheet" href="/docs.css"><script>try{const t=localStorage.getItem('aura.website.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script></head><body><header class="docs-bar"><a class="docs-brand" href="/en/">AURA.DEV</a><a href="/en/">← Back to the website</a></header><main class="docs-main"><p class="docs-source">Original project documentation in English. The website content is localized separately.</p><article><h1 id="moonloader-smoke-tests">MoonLoader smoke tests</h1>
+<p>Run these tests only in a backed-up GTA: San Andreas installation with the compatible SA:MP client expected by the preserved original startup, plus the target MoonLoader 0.26 package and ASI loader installed. The supplied project is not a verified single-player conversion.</p>
+<ol>
+<li>Copy <code>AuraDevBridge.lua</code> from the repository&#39;s <code>moonloader/</code> folder into the game&#39;s <code>moonloader/</code> directory. Restart the game and check that the manager reports a connection.</li>
+<li>Copy <code>AuraDevIndependentHeartbeat.lua</code> and <code>AuraDevIsolatedError.lua</code> into <code>&lt;game&gt;/Aura.dev/lua/</code>.</li>
+<li>In Aura.dev → Lua scripts, refresh and enable both test scripts. The first should keep logging once per second; the second should report its intentional error and terminate.</li>
+<li>Confirm the heartbeat keeps running while the error script stops; inspect its status, last error, and <code>&lt;game&gt;/Aura.dev/logs/lua.log</code>.</li>
+<li>Disable, re-enable and reload the heartbeat from the menu. Re-edit the file and reload to verify that MoonLoader reads the current version.</li>
+<li>Remove the test scripts from <code>&lt;game&gt;/Aura.dev/lua/</code> after testing. Do not put the intentional error test in MoonLoader&#39;s auto-start <code>moonloader/</code> directory.</li>
+</ol>
+<p>These are manual in-runtime tests. The MoonLoader 0.26.5-beta test installation is available, but the game has not yet been launched with Aura.dev and none of these tests have been executed.</p>
+</article></main></body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Aura.dev · CLEO runtime integration"><title>Aura.dev · CLEO runtime integration</title><link rel="icon" href="/media/aura.png" type="image/png"><link rel="stylesheet" href="/docs.css"><script>try{const t=localStorage.getItem('aura.website.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script></head><body><header class="docs-bar"><a class="docs-brand" href="/en/">AURA.DEV</a><a href="/en/">← Back to the website</a></header><main class="docs-main"><p class="docs-source">Original project documentation in English. The website content is localized separately.</p><article><h1 id="cleo-runtime-integration">CLEO runtime integration</h1>
+<p>Aura.dev uses <strong>CLEO 4 as its baseline</strong>, including older 4.1 builds. CLEO 5 is optional. The plugin queries an already-loaded <code>CLEO.asi</code>; it does not install, upgrade, replace or implicitly load the runtime. Lua remains a separate MoonLoader 0.26 integration.</p>
+<h2 id="cleo-4-backend">CLEO 4 backend</h2>
+<ul>
+<li>Resolve both undecorated and x86 stdcall-decorated core exports. The locally installed CLEO 4.1.1.30f exposes <code>_CLEO_GetVersion@0</code>, not <code>CLEO_GetVersion</code>, and lacks the newer management exports.</li>
+<li>Start a managed <code>.cs</code> with native opcode <code>0A92</code> using GTA&#39;s existing <code>CRunningScript::ProcessOneCommand</code> dispatcher. No private CLEO function address, modification of CLEO&#39;s binary or emulated CLEO runtime is used.</li>
+<li>Pass a path relative to <code>&lt;game&gt;/cleo/</code>. CLEO 4.1 prepends <code>cleo\</code> to the operand; later CLEO 4 executes the opcode relative to that directory. Passing an absolute drive path would fail on the older implementation.</li>
+<li>Bound the encoded path to 127 bytes plus its terminator. Convert to the Windows code page without lossy substitutions and try an available short filename if needed. Unsupported paths produce a visible error rather than a truncated or substituted filename.</li>
+<li>Determine startup success from the active script queue before and after dispatch. CLEO 4.1&#39;s <code>0A92</code> does not set the condition flag. Newly loaded bytecode is scheduled by CLEO normally; the launcher does not run the script body itself.</li>
+<li>Keep the exact thread pointer and bytecode allocation for each script started through Aura.dev. Disable issues native <code>0A93</code> on that thread after checking it remains in the active queue. The controller does not stop threads by their eight-character script names. A naturally completed thread or an observed address with a different bytecode allocation loses its ownership entry.</li>
+<li>Observe GTA&#39;s native script queue removal and script initialization functions, forwarding their arguments and behavior unchanged. Removing a thread or resetting scripts invalidates its ownership lease, including when both thread and bytecode allocations are subsequently reused. The two GTA 1.0 US entry points match this project&#39;s Plugin-SDK target; no private CLEO entry points are assumed. If these lifecycle observers cannot be attached, managed startup fails with an error. Shutdown detaches them.</li>
+<li>Reload must stop successfully before queuing Enable on a later update. Failed stop commands preserve the prior instruction pointer and expose an error. Shutdown attempts to stop owned scripts only.</li>
+<li>Bundled files remain byte-for-byte unchanged and disabled by default. No scanning or adoption of scripts in the game&#39;s ordinary <code>cleo/</code> directory is added.</li>
+</ul>
+<h2 id="optional-cleo-5-backend">Optional CLEO 5 backend</h2>
+<p>If CLEO 5 is already installed, Aura.dev resolves its Create/GetScriptByFilename/IsScriptRunning/Terminate exports, accepting decorated spellings too. A matching script already running outside Aura.dev is not adopted. Runtime disconnect/version changes invalidate remembered handles.</p>
+<h2 id="evidence-and-limits">Evidence and limits</h2>
+<p>The installed CLEO 4.1.1.30f export table and native <code>0A92</code>/<code>0A93</code> implementations were inspected without loading the ASI as executable code. Its SHA-256 is <code>CD398FDB1166F24B1145796492E131DCB3937B0060C372AAEC0D49B12282734F</code>. The isolated harness supplies a mock active queue and opcode dispatcher, covering the production controller and script-library command flow. It does not execute CLEO inside GTA.</p>
+<p>Reference implementations and declarations:</p>
+<ul>
+<li><a href="https://github.com/cleolibrary/CLEO4/blob/master/source/CCustomOpcodeSystem.cpp">CLEO 4 opcode implementations</a></li>
+<li><a href="https://github.com/cleolibrary/CLEO4/blob/master/source/CScriptEngine.cpp">CLEO 4 script lifecycle</a></li>
+<li><a href="https://github.com/cleolibrary/CLEO4/blob/master/cleo_sdk/CLEO.h">CLEO 4 public SDK</a></li>
+<li><a href="https://github.com/cleolibrary/CLEO5/blob/master/cleo_sdk/CLEO.h">CLEO 5 public SDK</a></li>
+</ul>
+<h2 id="in-game-validation">In-game validation</h2>
+<ol>
+<li>Keep the existing CLEO 4 installation and start a compatible GTA:SA session. Open Scripts and confirm <code>CLEO 4 connected</code> (or its Russian translation).</li>
+<li>Put a known compatible, harmless CLEO 4 <code>.cs</code> in <code>&lt;game&gt;/Aura.dev/cleo/</code>. Test Enable, duplicate Enable, Disable, Enable again and Reload. Confirm its own visible behavior agrees with the library state and no duplicate instance appears.</li>
+<li>Run an unrelated ordinary CLEO script, preferably with the same internal thread name. Confirm Aura.dev&#39;s controls and shutdown leave it running.</li>
+<li>Test natural script completion, game reload/new game, repeated restarts and paths containing spaces or non-ASCII characters. Check <code>cleo.log</code> for failures.</li>
+<li>Test each supplied or third-party script separately. Compatibility with CLEO 4 does not install required opcode plugins or prove compatibility of encrypted bytecode.</li>
+</ol>
+</article></main></body></html>

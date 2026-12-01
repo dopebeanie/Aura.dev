@@ -1,0 +1,43 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Aura.dev · Licensing notes"><title>Aura.dev · Licensing notes</title><link rel="icon" href="/media/aura.png" type="image/png"><link rel="stylesheet" href="/docs.css"><script>try{const t=localStorage.getItem('aura.website.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script></head><body><header class="docs-bar"><a class="docs-brand" href="/en/">AURA.DEV</a><a href="/en/">← Back to the website</a></header><main class="docs-main"><p class="docs-source">Original project documentation in English. The website content is localized separately.</p><article><h1 id="third-party-dependency-and-license-audit">Third-party dependency and license audit</h1>
+<p>This note records what could be established from the supplied source tree. It is not a legal opinion or redistribution permission.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>In-tree evidence</th>
+<th>Release action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dear ImGui</td>
+<td>Bundled source identifies version 1.79 and references its MIT license.</td>
+<td>Retain upstream copyright/license notices if the source or binary is redistributed; verify the full applicable license text for the exact vendored tree.</td>
+</tr>
+<tr>
+<td>nlohmann/json</td>
+<td>Bundled single-header source identifies version 3.8.0 and contains MIT license notices.</td>
+<td>Preserve its notices and verify bundled code/notice requirements before redistribution.</td>
+</tr>
+<tr>
+<td>Microsoft Detours</td>
+<td>Bundled header identifies Detours 3.0 Build 316 and includes Microsoft copyright/licensing text; the matching <code>.lib</code> is supplied separately.</td>
+<td>Confirm the redistributable terms and provenance of the exact binary library before distributing it.</td>
+</tr>
+<tr>
+<td>Plugin-SDK</td>
+<td>Build verification used DK22Pac Plugin-SDK <strong>v1005</strong> (change log dates that release 2026-08-10). The local SDK source copy had no Git metadata; verified public API headers matched the SDK directory used for setup.</td>
+<td>Record the exact upstream source commit/package checksum and retain the applicable SDK license/notices with any redistributed build. A version number is not a source-revision pin.</td>
+</tr>
+<tr>
+<td>DirectX SDK / D3DX9</td>
+<td>External legacy SDK headers and libraries referenced by environment properties.</td>
+<td>Verify the applicable Microsoft redistribution terms for the exact SDK components.</td>
+</tr>
+<tr>
+<td>Original mod and embedded resources</td>
+<td>The provided tree had no root <code>LICENSE</code>/<code>COPYING</code> file; the supplied README listed upstream projects and authors. The former embedded wordmark and icon-font assets are no longer active Aura.dev UI resources.</td>
+<td>Obtain/establish the original code/resource rights before redistribution. Keep all existing source notices and give appropriate credit.</td>
+</tr>
+</tbody></table>
+<p>No external runtime, C++ package, or replacement font/image was downloaded as part of these phases. The MoonLoader bridge is source supplied in this repository and expects the user to install their own licensed/authorized MoonLoader 0.26 distribution. The project is <strong>not cleared for redistribution</strong> on the basis of this source-tree inspection alone.</p>
+</article></main></body></html>

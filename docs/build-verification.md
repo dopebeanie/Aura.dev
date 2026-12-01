@@ -2,7 +2,61 @@
 
 Verification performed on 2026-12-01 from the AuraDev working copy with the installed Windows build tools and an external Plugin-SDK v1005 distribution. No toolchain, game, SDK, or temporary-dependency path is written into the project configuration.
 
-## Latest verification: fixed-frame scrolling, preview transitions and bullet tracers
+## Latest verification: universal feature hotkeys and occupied-vehicle exclusion
+
+On 2026-12-01, Release, Debug and the isolated native UI harness built successfully with the existing external Plugin-SDK and DirectX SDK configuration. No workstation, game or SDK path was embedded in project/source files. Build logs: `artifacts/hotkeys-vehicle-release-build.log`, `artifacts/hotkeys-vehicle-debug-build.log`, `artifacts/hotkeys-vehicle-ui-build.log`; test log: `artifacts/hotkeys-vehicle-tests.log`.
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| `artifacts/GTASA/Release/AuraDev.asi` | 2,841,600 | `9DBC5060D3F7E64137A581267C8C290391F530C12DB3089EEE5F1071D8EA407B` |
+| `artifacts/GTASA/Debug/AuraDev_d.asi` | 7,612,416 | `AA4C409F5340192E0B16586F1A656D97634B6E1FA177106DA16C0849AACBF83E` |
+| `artifacts/tests/ui/AuraUI.Tests.exe` | 2,813,440 | `CF25037EA77057819310C7C6DB04EB96FF2610C804E502694CF3F81D6618CAFD` |
+
+All three binaries are PE32/x86. All **28 test groups passed**, with no skips. Four new groups cover:
+
+- the production occupancy predicate for the local driver, all eight passenger seats, flag/seat entry and exit transitions, null entities, stale on-foot vehicle pointers and a cache populated before a seat change;
+- all **180 unique feature targets/IDs**, press/release edges, no hold-repeat, shared keys, mouse/OEM/function keys, blocked-input state and Air Break/Map Run exclusion;
+- every feature binding plus existing weapon/bike shortcuts saved and loaded through real profile files, legacy default-unbound behavior and ignored unknown/invalid/reserved assignments;
+- real ImGui clicks on the checkbox gear and Hotkeys tab, shared assignment state, ignoring held keys at capture start, Escape cancellation preserving the old key, mouse capture and right-click clearing, including compact RU/EN layout checks.
+
+The menu navigation harness also asserts that every persisted checkbox it visits has a binding-registry entry. Existing coverage remains: **552 navigation cases**, now **280 compact card cases**, scrolling and preview transitions, aim/radar/tracers, Lua/CLEO 4, profiles, watermark, **40 native DX9 Chams cases**, **16 Glow cases** and device reset. **27 native menu PNGs** were captured, including full-size and 800×600 RU hotkey tabs/popups. They were copied byte-for-byte into `docs/screenshots/`; the refreshed manifest records dimensions, hashes and fixture provenance. The screenshots were inspected for placement and text fit.
+
+Vehicle ESP and radar use the same live occupancy predicate. The vehicle render hook checks occupancy again before loading a cached Chams/Glow context. Feature hotkeys run from the existing keyboard hook, preserve key edges while input is blocked and recheck chat after the client handles the event. The harness exercises the shared predicate/dispatcher and the native editor; it does not execute the game's render events or SA-MP window procedure.
+
+All **50 embedded Release resources** match their source hashes when the ASI is opened as data only. All three bundled scripts, six protected SA-MP/RakNet source files, fifteen protected installed runtime/plugin files and the installed MoonLoader bridge remain unchanged. A scan of **100** source/project/test/tool files found no embedded workstation/game/SDK paths. Records: `artifacts/hotkeys-vehicle-final-verification.json`, `artifacts/hotkeys-vehicle-test-results.json` and `artifacts/hotkeys-vehicle-build-results.json`.
+
+Release was installed while GTA was closed, after a hash-verified backup of the previous `CC08EE59…` ASI. The backup suffix is `20261201-201905-907.bak`; staging and installed hashes match the Release above. Debug was not deployed. The installed CLEO **4.1.1.30f** and MoonLoader runtime were not replaced. Deployment record: `artifacts/hotkeys-vehicle-deployment.json`.
+
+No live GTA session was run. Driver/passenger rendering transitions, actual client chat/window handling and plugin coexistence still require the [in-game hotkey/vehicle checklist](feature-hotkeys.md#verification). CLEO 4 remains the baseline and its [in-game runtime checklist](cleo-runtime.md#in-game-validation) still applies. Existing conversion/deprecation/macro and Debug Detours PDB warnings remain non-fatal.
+
+## Previous verification: CLEO 4 baseline and legacy script management
+
+On 2026-12-01, the final Release, Debug and standalone UI harness built successfully after replacing the CLEO-5-only restriction with a CLEO 4 backend. The previously used temporary SDK libraries had been removed; matching Plugin-SDK libraries were regenerated from the installed SDK in a separate temporary dependency directory. Project paths and runtime installations were not changed. Logs: `artifacts/cleo4-release-build.log`, `artifacts/cleo4-debug-build.log`, `artifacts/cleo4-ui-build.log` and `artifacts/cleo4-tests.log`.
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| `artifacts/GTASA/Release/AuraDev.asi` | 2,807,296 | `CC08EE5915B02BE2023F5C1FEBA70A0ECB5CEBAE0835FAD4457497FF63C73587` |
+| `artifacts/GTASA/Debug/AuraDev_d.asi` | 7,566,848 | `550B39A03EEF88F20CC4C1F924916D53799881FAB6AAAFFC8E06E27EE4E33174` |
+| `artifacts/tests/ui/AuraUI.Tests.exe` | 2,756,096 | `2A7404CF3298C497F5181173157BEC5713312D1F28E27BBCC21E162B64EAD56A` |
+
+All three artifacts are PE32/x86. The final harness passed all **24 groups**, with no skips. The new CLEO checks exercise the production controller and script-library queue against a mock native dispatcher and active-thread queue:
+
+- CLEO 4.1's decorated exports, undecorated CLEO 4 exports, missing/unsupported runtimes and optional CLEO 5 API handling;
+- native `0A92` string/vararg encoding and paths relative to the game's `cleo/` directory, including spaces;
+- successful CLEO 4.1 startup without a condition flag, duplicate-enable suppression, natural termination and exact owned-thread stopping despite identical internal script names;
+- failed lifecycle-observer setup, invalid queues, failed loads, stop-error recovery and instruction-pointer restoration;
+- ownership invalidation on script removal and game script reset, including reuse of both thread and bytecode addresses;
+- library Enable/Disable, deferred Reload, rejection of a restart after a failed stop, and shutdown preserving unrelated scripts.
+
+The existing 552 navigation cases, 276 card cases, scrolling/preview/input tests, Lua bridge 1.3/INI checks, profiles, aim/radar/tracers, 40 native DX9 Chams cases, 16 Glow cases, 23 captures and device reset also pass. GTA entry points are lazy host callbacks so the standalone executable does not run game-only SDK initialization. `artifacts/cleo4-test-results.json` records the isolated fixture directory and group counts.
+
+The Release ASI was opened only as data/image resources, without executing plugin code. All 50 embedded resources match their source hashes. All three bundled script files remain unchanged and disabled by default. The six SA-MP/RakNet source files and all 15 protected installed plugin/runtime files match preflight; the installed MoonLoader bridge is unchanged. The scoped scan of 97 source/project/test/tool files found no embedded workstation/game/SDK paths. `artifacts/cleo4-final-verification.json` records these checks.
+
+Release was installed while GTA was closed. The previous ASI matched `C4B2C9E6…`; its verified backup suffix is `20261201-185737-763.bak`. A hash-checked staging file was atomically moved into place, and the installed SHA-256 matches the new Release above. Debug was not deployed. `artifacts/cleo4-deployment.json` records the installation, backup and unchanged runtime hashes. In particular, the installed **CLEO 4.1.1.30f** was not replaced or upgraded.
+
+The installed CLEO 4.1.1.30f export table and `0A92`/`0A93`/queue-removal implementations, plus the game script-dispatch/lifecycle entry points, were inspected statically. No GTA session or real CLEO script was executed here. Native lifecycle-hook coexistence with the installed plugins, actual script scheduling, repeated game reloads and each supplied script's opcode requirements still need the [in-game CLEO checks](cleo-runtime.md#in-game-validation). Existing compiler conversion/deprecation/macro and Debug Detours PDB warnings remain non-fatal.
+
+## Previous verification: fixed-frame scrolling, preview transitions and bullet tracers
 
 On 2026-12-01, Release, Debug and the isolated UI harness built successfully after the final preview input/opacity checks. Logs: `artifacts/tracers-release.log`, `artifacts/tracers-debug.log`, `artifacts/tracers-ui-build.log` and `artifacts/tracers-tests.log`. Final metadata is recorded in `artifacts/tracers-binaries.json`:
 
@@ -31,7 +85,7 @@ Native tracer observation uses `CWeapon::DoBulletImpact` before the stock cosmet
 
 The final Release, bridge 1.3 and previously absent INI helper were installed after confirming GTA was closed. The previous ASI matched the `76DD2D01…` radar/aim build and the previous bridge matched 1.2. Both existing files were backed up with suffix `20261201-164306-448.bak`, with backup hashes checked before replacement. PowerShell's initial `File.Replace` call rejected its null backup argument before changing any destination; target/staging/backup hashes were re-read, and the prepared files were then installed with the native Windows replacement API. Installed hashes match the table, staging files were consumed, and all 15 checked unrelated plugin/runtime files remain unchanged. `artifacts/tracers-deployment.json` records the installed targets and backups. Debug was not deployed, profiles were not replaced, and the idle SA-MP launcher was left open.
 
-No GTA session was launched. The harness exercises real ImGui/DX9 rendering and source-side tracer logic but installs no game hooks; actual shot capture, remote-shot availability, live team metadata, cursor ownership, camera behavior and integration with the installed game plugins still need an in-game check. Tracers default off and can display only gunfire processed by the client. Existing compiler deprecation/conversion/macro and Debug Detours PDB warnings remain non-fatal. MoonLoader 0.26 and the installed CLEO runtime remain unchanged; managed CLEO control still requires CLEO 5.
+No GTA session was launched. The harness exercises real ImGui/DX9 rendering and source-side tracer logic but installs no game hooks; actual shot capture, remote-shot availability, live team metadata, cursor ownership, camera behavior and integration with the installed game plugins still need an in-game check. Tracers default off and can display only gunfire processed by the client. Existing compiler deprecation/conversion/macro and Debug Detours PDB warnings remain non-fatal. MoonLoader 0.26 and the installed CLEO runtime remained unchanged; at that revision, managed CLEO control still required CLEO 5. That restriction is superseded by the CLEO 4 integration documented in [cleo-runtime.md](cleo-runtime.md).
 
 ## Previous verification: vehicle effects, horizontal watermark, script library and bridge 1.2
 
@@ -57,7 +111,7 @@ The actual Release ASI was opened only as a data/image-resource module, without 
 
 The final Release ASI and `AuraDevBridge.lua` 1.2 were installed after confirming no GTA:SA/SA-MP process was running and checking the existing ASI against the previous `82CB3B3E…` build. Both old files were backed up with suffix `20261201-151237-242.bak`; both backups were hash-verified before replacement. The staged and installed files match their source hashes. Installed ASI SHA-256 is `D76A0F6F91A4C317504E70606AF5734C6D52EFFBDABE1553837E71DD036A0D4A`; installed bridge SHA-256 is `A60ABC15810CEF46F1AA26D0C23438887046C5E12D00FCC499279F7F83A39929`. `artifacts/final-deployment.json` records the targets, backups and hashes. The other 15 checked runtime/plugin files, including MoonLoader.asi, lua51.dll and CLEO.asi, remain unchanged. Debug was not deployed.
 
-No game session was launched. Native DX9 checks use synthetic geometry, and bridge tests mock MoonLoader's script API; neither verifies actual GTA render hooks, live server telemetry, MoonLoader scheduling/events or the three supplied scripts in-game. Managed CLEO control requires CLEO 5's exports; the installed CLEO 4.1.1.30f remains unchanged and those controls will be unavailable there. The encrypted CLEO script's internal opcode requirements and the compiled LuaJIT script's runtime compatibility remain unverified. Existing macro/numeric-conversion, C++20 `u8path` deprecation and Debug Detours PDB warnings remain; none prevented a successful build.
+No game session was launched. Native DX9 checks use synthetic geometry, and bridge tests mock MoonLoader's script API; neither verifies actual GTA render hooks, live server telemetry, MoonLoader scheduling/events or the three supplied scripts in-game. At that earlier revision, managed CLEO control required CLEO 5's exports; the installed CLEO 4.1.1.30f remained unchanged and those controls were unavailable there. The newer CLEO 4 backend supersedes that restriction. The encrypted CLEO script's internal opcode requirements and the compiled LuaJIT script's runtime compatibility remain unverified. Existing macro/numeric-conversion, C++20 `u8path` deprecation and Debug Detours PDB warnings remain; none prevented a successful build.
 
 ## Previous verification: expanded watermark and local-player ping
 

@@ -1,0 +1,833 @@
+<!doctype html><html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Aura.dev — руководство проекта"><title>Aura.dev — руководство проекта</title><link rel="icon" href="/media/aura.png" type="image/png"><link rel="stylesheet" href="/docs.css"><script>try{const t=localStorage.getItem('aura.website.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script></head><body><header class="docs-bar"><a class="docs-brand" href="/">AURA.DEV</a><a href="/">← На витрину</a></header><main class="docs-main"><p class="docs-source">Исходная документация проекта на русском. Данные витрины локализованы отдельно.</p><article><div align="center">
+  <img src="/media/aura.png" alt="Логотип Aura.dev" width="88">
+  <h1>Aura.dev</h1>
+  <p><strong>Твой стиль. Твоя конфигурация. Твой San Andreas.</strong></p>
+  <p>ASI-чит для GTA: San Andreas / SA-MP с настраиваемыми системами прицеливания, ESP, визуальными эффектами и библиотекой скриптов.</p>
+  <p><strong>Windows · x86 · DirectX 9 · RU / EN · Day / Night</strong></p>
+  <p><a href="#features">Возможности</a> · <a href="#gallery">Снимки интерфейса</a> · <a href="#installation">Установка</a> · <a href="#build">Сборка</a> · <a href="README-WEBSITE-AGENT.md">Задание на сайт</a></p>
+</div><p><figure><a class="document-image" href="/media/menu-day.png" target="_blank" rel="noreferrer"><img src="/media/menu-day.png" alt="Aura.dev: дневная тема, Player ESP и отдельная панель Preview" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><em>Реальный снимок текущего меню Aura.dev: светлая тема, карточки настроек и интерактивный ESP Preview.</em></p>
+<p>Aura.dev собирает боевые настройки, информацию об окружении и управление скриптами в одном интерфейсе. Настрой отдельное оружие, расставь ESP-элементы мышью, выбери материалы трасеров и сохрани всё в профиль — от поведения прицеливания до положения меню.</p>
+<p><strong>О снимках:</strong> все изображения меню в этом README получены настоящим ImGui/DX9-рендерером проекта через <code>tests/ui/main.cpp::Capture</code>, без перерисовки и ретуши. Персонажи, контакты радара и значения в Preview — демонстрационные данные. Это снимки работающего интерфейса в изолированном стенде, а не кадры из запущенной GTA. Происхождение, размеры и SHA-256 всех 27 PNG сохранены в <a href="/docs/manifest.json">манифесте снимков</a>.</p>
+<p><a id="features"></a></p>
+<h2 id="возможности-которые-настраиваются-под-тебя">Возможности, которые настраиваются под тебя</h2>
+<table>
+<thead>
+<tr>
+<th>Система</th>
+<th>Что получаешь</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Aim &amp; Targeting</strong></td>
+<td>Silent, Smooth, Triggerbot, приоритеты целей, выбранные кости, задержки и отдельные настройки оружия.</td>
+</tr>
+<tr>
+<td><strong>Combat</strong></td>
+<td>No Reload, No Recoil, Rapid Fire, Weapon Switcher и настройки C-BUG.</td>
+</tr>
+<tr>
+<td><strong>Player</strong></td>
+<td>Air Break, Map Run, скорость, выносливость, вспомогательные функции и отдельная группа Sync.</td>
+</tr>
+<tr>
+<td><strong>Player ESP</strong></td>
+<td>Имена, ID, оружие, боезапас, здоровье, броня, рамки и скелет с раскладкой перетаскиванием.</td>
+</tr>
+<tr>
+<td><strong>Vehicle ESP</strong></td>
+<td>Подписи, состояние транспорта, скорость, повреждения, рамки, полосы и Preview; свой транспорт скрыт для водителя и пассажира.</td>
+</tr>
+<tr>
+<td><strong>Chams / Glow</strong></td>
+<td>Пять материалов Chams и самостоятельный Glow для игроков и транспорта.</td>
+</tr>
+<tr>
+<td><strong>Radar 2D</strong></td>
+<td>Дополнительные контакты и подписи поверх штатной миникарты GTA.</td>
+</tr>
+<tr>
+<td><strong>Bullet Tracers</strong></td>
+<td>Семь визуальных стилей, независимые источники выстрелов и собственные цвета.</td>
+</tr>
+<tr>
+<td><strong>World &amp; Objects</strong></td>
+<td>Погода, время, Aspect Ratio, FPS-настройки, Damage Informer и ESP объектов.</td>
+</tr>
+<tr>
+<td><strong>Scripts &amp; Profiles</strong></td>
+<td>Библиотека Lua/CLEO, состояния и ошибки, профили и бинды для 180 переключателей функций.</td>
+</tr>
+</tbody></table>
+<h2 id="aim-targeting-выбери-собственную-логику-наведения">Aim &amp; Targeting — выбери собственную логику наведения</h2>
+<p><strong>Путь:</strong> <code>Weapon systems → Aimbot / Targeting / Weapons</code>.</p>
+<p><figure><a class="document-image" href="/media/aim-preview.png" target="_blank" rel="noreferrer"><img src="/media/aim-preview.png" alt="Настоящий экран Aimbot с выбором костей на персонаже" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><em>Aim Hitbox Preview: нажми на сустав персонажа, чтобы выбрать кость для наведения. На снимке показаны реальные элементы управления меню.</em></p>
+<h3 id="режимы-прицеливания">Режимы прицеливания</h3>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Aimbot Range</strong></td>
+<td>Включает ограничение отбора цели экранной областью около прицела. Размер области задаётся отдельно для оружия; это не самостоятельный режим плавного поворота камеры.</td>
+</tr>
+<tr>
+<td><strong>Silent Aimbot</strong></td>
+<td>Корректирует направление поддерживаемого выстрела к выбранной точке цели без обычного плавного доведения камеры. Применение зависит от Hitchance.</td>
+</tr>
+<tr>
+<td><strong>Silent Recoil</strong></td>
+<td>Настраивает параметр точности Silent-выстрела. Это отдельная настройка от боевого No Recoil.</td>
+</tr>
+<tr>
+<td><strong>Smooth Aimbot</strong></td>
+<td>Плавно доводит камеру к выбранной кости с заданной для оружия интенсивностью.</td>
+</tr>
+<tr>
+<td><strong>Pro Aimbot</strong></td>
+<td>Унаследованный агрессивный режим: при стрельбе локально перемещает модель выбранной цели перед направлением прицеливания. Серверный результат не гарантирован.</td>
+</tr>
+<tr>
+<td><strong>Triggerbot</strong></td>
+<td>Имитирует нажатие огня при обнаружении подходящего игрока на линии прицела либо при выполнении условий связки с Silent.</td>
+</tr>
+<tr>
+<td><strong>Aim On Fire</strong></td>
+<td>Разрешает Smooth-наведение только при удержании огня.</td>
+</tr>
+<tr>
+<td><strong>Stop On Body</strong></td>
+<td>Приостанавливает доведение Smooth, когда линия прицела уже попадает в тело выбранной цели.</td>
+</tr>
+<tr>
+<td><strong>Lock Y Axis</strong></td>
+<td>Включает обработку вертикальной оси Smooth-наведения; название переключателя сохранено из меню.</td>
+</tr>
+<tr>
+<td><strong>Frame-independent smoothing</strong></td>
+<td>Рассчитывает шаг сглаживания с учётом времени кадра, чтобы характер доведения меньше зависел от FPS.</td>
+</tr>
+<tr>
+<td><strong>Triggerbot Delay</strong></td>
+<td>Добавляет настраиваемый интервал между срабатываниями, до 500 мс.</td>
+</tr>
+<tr>
+<td><strong>Sync with Silent</strong></td>
+<td>Переключает Triggerbot на условия связки Silent + Aimbot Range + выбранная цель.</td>
+</tr>
+<tr>
+<td><strong>Activation key</strong></td>
+<td>Ограничивает активацию удержанием выбранной клавиши. Без привязки используются штатные условия соответствующего режима.</td>
+</tr>
+<tr>
+<td><strong>Pause while menu is open</strong></td>
+<td>Приостанавливает системы прицеливания, пока открыто меню Aura.dev.</td>
+</tr>
+</tbody></table>
+<h3 id="выбор-цели-и-фильтры">Выбор цели и фильтры</h3>
+<table>
+<thead>
+<tr>
+<th>Настройка</th>
+<th>Твой контроль</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Target priority</strong></td>
+<td>Выбирай игрока ближе к прицелу, ближе к персонажу или с меньшим здоровьем.</td>
+</tr>
+<tr>
+<td><strong>Keep current target</strong></td>
+<td>Удерживает текущую цель, пока она проходит отбор, вместо постоянного переключения.</td>
+</tr>
+<tr>
+<td><strong>Acquisition delay</strong></td>
+<td>Задаёт время ожидания перед захватом новой цели: 0–1000 мс.</td>
+</tr>
+<tr>
+<td><strong>Target switch delay</strong></td>
+<td>Ограничивает частоту смены при сохранении допустимой текущей цели: 0–1000 мс.</td>
+</tr>
+<tr>
+<td><strong>Team Protect</strong></td>
+<td>Исключает игроков с тем же цветом SA-MP, что у локального игрока. Это цветовой фильтр, а не универсальное распознавание фракций.</td>
+</tr>
+<tr>
+<td><strong>Lock Through Objects</strong></td>
+<td>Снимает соответствующие проверки препятствий при выборе цели и в поддерживаемых путях выстрела.</td>
+</tr>
+<tr>
+<td><strong>Ignore Max Distance</strong></td>
+<td>Снимает обычный фильтр дальности оружия. Отдельный пользовательский лимит дистанции сохраняет собственный смысл.</td>
+</tr>
+<tr>
+<td><strong>Ignore AFK</strong></td>
+<td>Исключает AFK-цели по доступному клиенту состоянию.</td>
+</tr>
+<tr>
+<td><strong>Ignore Everything</strong></td>
+<td>Унаследованный режим ослабления обычных проверок AFK, дальности оружия и препятствий. Не отменяет все проверки существования, жизни и доступности цели.</td>
+</tr>
+<tr>
+<td><strong>Ignore players in vehicles</strong></td>
+<td>Исключает находящихся в транспорте игроков из общего отбора цели.</td>
+</tr>
+<tr>
+<td><strong>Limit target distance</strong></td>
+<td>Добавляет независимый предел дистанции 5–1500 м.</td>
+</tr>
+<tr>
+<td><strong>Aim at selected bone</strong></td>
+<td>Фиксирует конкретную кость вместо автоматического выбора из списка костей.</td>
+</tr>
+<tr>
+<td><strong>Movement prediction</strong></td>
+<td>Смещает точку наведения по доступной клиенту скорости цели или её транспорта. Горизонт прогноза — 0–250 мс; это не обещание компенсации любой задержки сервера.</td>
+</tr>
+<tr>
+<td><strong>Render Range</strong></td>
+<td>Рисует область наведения: заливка или контур, выбранные цвет и толщина.</td>
+</tr>
+<tr>
+<td><strong>Render Tracer</strong></td>
+<td>Показывает линию от прицела к выбранной цели. Это индикатор Aim, отдельный от Bullet Tracers.</td>
+</tr>
+</tbody></table>
+<p>В Preview доступны <strong>16 точек</strong>: голова, шея, грудь, таз, плечи, локти, запястья, бёдра, колени и лодыжки. Нажатие на точку сразу включает режим выбранной кости.</p>
+<h3 id="отдельное-оружие-отдельный-характер">Отдельное оружие — отдельный характер</h3>
+<p><figure><a class="document-image" href="/media/weapon-card.png" target="_blank" rel="noreferrer"><img src="/media/weapon-card.png" alt="Карточка настройки выбранного оружия" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p>Категории <strong>Handguns, SMGs, Shotguns, Assault, Rifles</strong> показывают одну компактную карточку выбранного оружия. Для поддерживаемых ID 22–34 независимо сохраняются:</p>
+<ul>
+<li><strong>Enable</strong> — участие этого оружия в системах прицеливания.</li>
+<li><strong>Range</strong> — размер экранной области отбора, 1–200 px.</li>
+<li><strong>Hitchance</strong> — вероятность применения Silent-коррекции, 1–100%; это не измеренный процент попаданий.</li>
+<li><strong>Smoothness</strong> — параметр интенсивности доведения Smooth, 1–100%.</li>
+</ul>
+<h2 id="combat-настрой-темп-действий">Combat — настрой темп действий</h2>
+<p><strong>Путь:</strong> <code>Weapon systems → Combat</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>No Reload</strong></td>
+<td>Поддерживает локальный цикл стрельбы без обычной паузы перезарядки для предусмотренных кодом видов оружия. Не создаёт бесконечный общий боезапас.</td>
+</tr>
+<tr>
+<td><strong>No Recoil</strong></td>
+<td>Включает унаследованную правку параметра отдачи/разброса оружия.</td>
+</tr>
+<tr>
+<td><strong>Fast Crosshair</strong></td>
+<td>Применяет унаследованную правку поведения прицела. Фактический эффект зависит от совместимой версии игры.</td>
+</tr>
+<tr>
+<td><strong>Rapid Fire</strong></td>
+<td>Меняет скорость поддерживаемых анимаций стрельбы; множитель 1–10.</td>
+</tr>
+<tr>
+<td><strong>Auto Scroll</strong></td>
+<td>Автоматизирует краткую смену слота и возврат оружия после предусмотренного условия прицеливания.</td>
+</tr>
+<tr>
+<td><strong>Weapon Switcher</strong></td>
+<td>Назначает клавиши быстрого выбора пяти оружейных категорий. Работает для персонажа вне транспорта.</td>
+</tr>
+<tr>
+<td><strong>Fast Switch</strong></td>
+<td>Использует прямой способ смены оружия в связке с Weapon Switcher.</td>
+</tr>
+<tr>
+<td><strong>Allow C-BUG</strong></td>
+<td>Включает унаследованную группу изменений обработки C-BUG.</td>
+</tr>
+<tr>
+<td><strong>Disable Freeze / Anim / GameText / Weapon Remove</strong></td>
+<td>Четыре отдельные опции внутри Allow C-BUG: заморозка, анимация, экранный текст и удаление оружия.</td>
+</tr>
+<tr>
+<td><strong>Auto C-Bug</strong></td>
+<td>Автоматизирует предусмотренную последовательность ввода для Desert Eagle при удержании огня и прицеливания.</td>
+</tr>
+<tr>
+<td><strong>Bullet Delay / C Key Press Delay</strong></td>
+<td>Два отдельных интервала последовательности Auto C-Bug, 0–100 мс.</td>
+</tr>
+</tbody></table>
+<h2 id="player-движение-и-вспомогательные-функции">Player — движение и вспомогательные функции</h2>
+<p><strong>Путь:</strong> <code>Player systems → Movement / Player / Sync Modifications</code>.</p>
+<h3 id="движение-и-персонаж">Движение и персонаж</h3>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Fast Rotation</strong></td>
+<td>Настраивает скорость разворота персонажа; значение 15–100.</td>
+</tr>
+<tr>
+<td><strong>Fast Sprint</strong></td>
+<td>Ускоряет предусмотренные анимации бега; множитель 1–1,5.</td>
+</tr>
+<tr>
+<td><strong>Air Break</strong></td>
+<td>Перемещает персонажа или текущий транспорт относительно камеры. <code>WASD</code> — по горизонтали, <code>Space / Ctrl</code> — вверх и вниз; скорость регулируется.</td>
+</tr>
+<tr>
+<td><strong>Map Run</strong></td>
+<td>Альтернативное перемещение с подстройкой высоты к поверхности и воде. Включение Map Run отключает Air Break и наоборот.</td>
+</tr>
+<tr>
+<td><strong>Infinite Energy</strong></td>
+<td>Восстанавливает запас энергии спринта.</td>
+</tr>
+<tr>
+<td><strong>Mega Jump</strong></td>
+<td>Меняет силу прыжка с множителем 1–5.</td>
+</tr>
+<tr>
+<td><strong>No Fall</strong></td>
+<td>Прерывает предусмотренную анимацию падения около поверхности и сбрасывает скорость. Это не универсальная неуязвимость.</td>
+</tr>
+<tr>
+<td><strong>Anti Stun</strong></td>
+<td>Меняет обработку анимаций получения урона с настраиваемой вероятностью 1–100%.</td>
+</tr>
+<tr>
+<td><strong>Infinite Oxygen</strong></td>
+<td>Восстанавливает запас дыхания персонажа.</td>
+</tr>
+<tr>
+<td><strong>Fast Respawn</strong></td>
+<td>Унаследованный переключатель вмешательства в локальное состояние здоровья. Реальный респавн на сервере и выполнение этой ветки требуют игровой проверки.</td>
+</tr>
+<tr>
+<td><strong>Stop On Exit Veh</strong></td>
+<td>Выполняет принудительное завершение выхода из транспорта после заданного интервала 500–1500 мс.</td>
+</tr>
+<tr>
+<td><strong>Auto Bike Spam</strong></td>
+<td>Автоматизирует повторный ввод для велосипеда при удержании назначенной клавиши.</td>
+</tr>
+<tr>
+<td><strong>Motorbike</strong></td>
+<td>Добавляет повторный ввод для мотоцикла и отдельную клавишу. В текущем коде требует включённого Auto Bike Spam.</td>
+</tr>
+<tr>
+<td><strong>Change Skin</strong></td>
+<td>Локально меняет модель персонажа по ID. Интерфейс допускает −1…311, код применяет 0…311 с исключением ID 74; серверная видимость не обещается.</td>
+</tr>
+</tbody></table>
+<h3 id="sync-modifications">Sync Modifications</h3>
+<p>Это отдельная группа унаследованных сетевых функций. Их результат зависит от сервера и клиента; наличие переключателя не означает совместимость с любой защитой.</p>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Upside Mode</strong></td>
+<td>Изменяет передаваемую ориентацию персонажа или транспорта.</td>
+</tr>
+<tr>
+<td><strong>Invert Walk</strong></td>
+<td>Изменяет передаваемое направление ориентации.</td>
+</tr>
+<tr>
+<td><strong>Shake Mode</strong></td>
+<td>Меняет параметры режима камеры и оружия в исходящей синхронизации прицеливания.</td>
+</tr>
+<tr>
+<td><strong>Invalid Aim Z</strong></td>
+<td>Передаёт нестандартное значение вертикального компонента прицеливания.</td>
+</tr>
+<tr>
+<td><strong>Invisible</strong></td>
+<td>Унаследованное изменение данных позиции/привязки персонажа; универсальная невидимость не гарантируется.</td>
+</tr>
+<tr>
+<td><strong>Fake Lag</strong></td>
+<td>Ограничивает часть исходящих обновлений по интервалу 1–500 мс; в коде есть исключение для состояния прицеливания.</td>
+</tr>
+</tbody></table>
+<h2 id="player-esp-вся-важная-информация-в-твоей-раскладке">Player ESP — вся важная информация в твоей раскладке</h2>
+<p><strong>Путь:</strong> <code>Visual systems → Player ESP / ESP Settings / Colors / Layout</code>.</p>
+<p><figure><a class="document-image" href="/media/menu-night-ru.png" target="_blank" rel="noreferrer"><img src="/media/menu-night-ru.png" alt="Ночная тема на русском языке и Player ESP Preview" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><em>Настоящее меню на русском языке. Подписи и полосы слева редактируются в Preview; значения принадлежат демонстрационному персонажу.</em></p>
+<table>
+<thead>
+<tr>
+<th>Группа</th>
+<th>Функции и назначение</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Identity</strong></td>
+<td><strong>ESP Name</strong> — ник; <strong>Player ID</strong> — ID рядом с ником; <strong>ESP Distance</strong> — расстояние; <strong>Player state</strong> — доступные состояния, например AFK или смерть.</td>
+</tr>
+<tr>
+<td><strong>Bounds</strong></td>
+<td><strong>ESP Box</strong> — рамка 2D, 3D, Corners или Rounded; <strong>Box fill</strong> — заливка; <strong>ESP Bones</strong> — скелет; <strong>Head marker</strong> — маркер головы.</td>
+</tr>
+<tr>
+<td><strong>Equipment</strong></td>
+<td><strong>ESP Weapon</strong> — оружие и выбор <strong>Icon / Text</strong>; <strong>Ammo value</strong> — число патронов; <strong>Ammo Bar</strong> — отдельная полоса магазина.</td>
+</tr>
+<tr>
+<td><strong>Bars and values</strong></td>
+<td><strong>HP Bar</strong>, <strong>Armor Bar</strong>, <strong>Health value</strong>, <strong>Armor value</strong> включаются независимо. Для HP, брони и боезапаса доступны самостоятельные стили <strong>Default / Quarters</strong>.</td>
+</tr>
+<tr>
+<td><strong>Lines</strong></td>
+<td><strong>ESP Snipeline</strong> соединяет цель с верхом экрана, низом или прицелом: <strong>Above / Down / Crosshair</strong>.</td>
+</tr>
+<tr>
+<td><strong>Visibility filters</strong></td>
+<td>Исключение союзников, <strong>Visible only</strong>, игнорирование AFK/мёртвых, максимум дистанции 10–1500 м.</td>
+</tr>
+<tr>
+<td><strong>Text and lines</strong></td>
+<td>Толщина линий, размер текста 9–22 px, размер иконки оружия 16–56 px, контур и фон текста.</td>
+</tr>
+<tr>
+<td><strong>Bars</strong></td>
+<td>Толщина полос, градиент здоровья, границы, скрытие пустой брони и радиус маркера головы.</td>
+</tr>
+<tr>
+<td><strong>Colors</strong></td>
+<td>Независимые цвета видимого и закрытого препятствием состояния для <strong>30 элементов игроков и транспорта</strong>; отдельный сброс цвета элемента.</td>
+</tr>
+<tr>
+<td><strong>Layout</strong></td>
+<td>Перетаскивание, числовые координаты, размещение Above / Below / Left / Right, сброс раскладки и опциональное магнитное выравнивание по краям и центрам.</td>
+</tr>
+</tbody></table>
+<p>Перемещай имя, оружие, дистанцию, значения, состояние и полосы непосредственно на персонаже в Preview. Полоса сбоку становится вертикальной, над или под персонажем — горизонтальной. <strong>Occluded preview</strong> позволяет проверить второй набор цветов. Положение и оформление сохраняются в профиле.</p>
+<p><figure><a class="document-image" href="/media/quarter-bars.png" target="_blank" rel="noreferrer"><img src="/media/quarter-bars.png" alt="ESP: текстовое оружие, боезапас и полосы Quarters" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><em>Quarters добавляет деления, сохраняя отображаемое значение. Боезапас берётся из доступного клиенту состояния оружия; точность для удалённых игроков зависит от синхронизации.</em></p>
+<h2 id="chams-glow-выбери-способ-выделения">Chams / Glow — выбери способ выделения</h2>
+<p><strong>Путь:</strong> <code>Visual systems → Chams / Glow → Players / Vehicles</code>, также <code>Vehicle ESP → Chams / Glow</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Эффект</th>
+<th>Как выглядит и что настраивается</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Flat</strong></td>
+<td>Ровная цветовая заливка геометрии.</td>
+</tr>
+<tr>
+<td><strong>Textured</strong></td>
+<td>Окрашивание с использованием текстурного представления.</td>
+</tr>
+<tr>
+<td><strong>Wireframe</strong></td>
+<td>Каркасное выделение геометрии.</td>
+</tr>
+<tr>
+<td><strong>Additive</strong></td>
+<td>Световой акцент с аддитивным смешиванием.</td>
+</tr>
+<tr>
+<td><strong>Pulse</strong></td>
+<td>Пульсирующая интенсивность.</td>
+</tr>
+<tr>
+<td><strong>Chams controls</strong></td>
+<td>Включение, материал, прозрачность, Through walls и разные цвета видимого/скрытого состояния.</td>
+</tr>
+<tr>
+<td><strong>Glow ESP</strong></td>
+<td>Отдельный внешний ореол: включение, Through walls, радиус 2–16 px, сила 0,25–4 и два цвета состояния.</td>
+</tr>
+</tbody></table>
+<p>Игроки и транспорт имеют независимые настройки. В игровом рендерере Chams работает с геометрией модели, а Glow использует маску силуэта, два прохода размытия и внешнюю композицию.</p>
+<p><figure><a class="document-image" href="/media/vehicle-effects.png" target="_blank" rel="noreferrer"><img src="/media/vehicle-effects.png" alt="Реальное меню эффектов транспорта и его демонстрационный Preview" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><em>Снимок показывает панель Vehicle Chams / Glow и приближение эффекта на PNG в Preview. Он не демонстрирует реальную игровую сетку, глубину или прохождение сквозь стены; эти интеграции требуют проверки в GTA.</em></p>
+<h2 id="vehicle-esp-состояние-транспорта-с-первого-взгляда">Vehicle ESP — состояние транспорта с первого взгляда</h2>
+<p><strong>Путь:</strong> <code>Visual systems → Vehicle ESP</code>.</p>
+<p>Транспорт, в котором находится твой персонаж водителем или пассажиром, исключается из ESP, Chams, Glow и контактов транспорта на радаре. После выхода он снова проходит обычные фильтры. Проверка перед отрисовкой модели защищает от устаревшего кэша предыдущего кадра; демонстрационный автомобиль в Preview остаётся виден.</p>
+<p><figure><a class="document-image" href="/media/vehicle-preview.png" target="_blank" rel="noreferrer"><img src="/media/vehicle-preview.png" alt="Настоящий экран Vehicle ESP с отдельной панелью автомобиля" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<table>
+<thead>
+<tr>
+<th>Группа</th>
+<th>Что доступно</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Labels</strong></td>
+<td>Название модели, здоровье, состояние двигателя, блокировка и дистанция.</td>
+</tr>
+<tr>
+<td><strong>Bounds</strong></td>
+<td>2D / 3D / Corners / Rounded, заливка, линия к транспорту и полоса здоровья Default / Quarters.</td>
+</tr>
+<tr>
+<td><strong>Vehicle telemetry</strong></td>
+<td>Скорость, состояние шин, повреждённые двери/панели и текстовые данные сервера, привязанные к машине. Для неподдерживаемых классов транспорта часть повреждений опускается.</td>
+</tr>
+<tr>
+<td><strong>Vehicle layout</strong></td>
+<td>Перетаскивание подписей и полосы, магнитное выравнивание, координаты, четыре быстрых позиции и сброс.</td>
+</tr>
+<tr>
+<td><strong>Visibility filters</strong></td>
+<td>Только видимый транспорт, дальность 10–1500 м и размер текста 9–22 px.</td>
+</tr>
+<tr>
+<td><strong>Chams / Glow</strong></td>
+<td>Собственные цвета, прозрачность или сила, материалы и режимы отображения через стены.</td>
+</tr>
+</tbody></table>
+<p>Vehicle Preview появляется именно во вкладке транспорта. В нём используются тот же помощник рисования подписей и та же раскладка, что в живом ESP. <strong>Топливо и заряд аккумулятора доступны только из присланных сервером привязанных 3D-текстов</strong>: универсальных нативных значений GTA для них нет. Значения <code>Fuel / Battery</code> на снимке прямо помечены как примеры.</p>
+<h2 id="radar-2d-больше-контекста-на-привычной-миникарте">Radar 2D — больше контекста на привычной миникарте</h2>
+<p><strong>Путь:</strong> <code>Visual systems → Radar 2D</code>.</p>
+<p><figure><a class="document-image" href="/media/radar-2d.png" target="_blank" rel="noreferrer"><img src="/media/radar-2d.png" alt="Реальный экран настроек Radar 2D с демонстрационными контактами" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<table>
+<thead>
+<tr>
+<th>Группа</th>
+<th>Функции</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Radar 2D</strong></td>
+<td>Общее включение, дальность 10–1500 м, размер маркера, прозрачность, прижатие дальних контактов к краю и индикаторы высоты.</td>
+</tr>
+<tr>
+<td><strong>Players</strong></td>
+<td>Контакты игроков, отдельные никнеймы и ID, цвета игроков, скрытие союзников, мёртвых и AFK.</td>
+</tr>
+<tr>
+<td><strong>Vehicles</strong></td>
+<td>Контакты транспорта, название, <strong>server ID</strong> и <strong>model ID</strong> независимыми опциями, фильтр только занятого транспорта.</td>
+</tr>
+<tr>
+<td><strong>Labels</strong></td>
+<td>Размер шрифта, дальность подписей, лимит 0–64, предотвращение наложений, фон текста и дистанция контакта.</td>
+</tr>
+<tr>
+<td><strong>Colors</strong></td>
+<td>Собственные цвета маркеров игроков и транспорта.</td>
+</tr>
+</tbody></table>
+<p>Живой оверлей использует вращение и масштаб штатной миникарты GTA, не добавляя записи в её нативный пул blip. Доступны только сущности, уже переданные клиенту сервером. Круглая схема слева — Preview с примерами, а не снимок игровой карты.</p>
+<h3 id="большая-карта-по-удержанию-z">Большая карта по удержанию Z</h3>
+<p>Отдельный унаследованный оверлей открывается при удержании <strong>Z</strong>: карта из игровых тайлов, доступные gang zones, поддерживаемые штатные значки и положение/направление локального игрока. Это самостоятельная большая карта, а не переключатель Radar 2D. В текущем наборе PNG её снимка нет, поскольку стенд не загружает игровые текстуры карты.</p>
+<h2 id="bullet-tracers-придай-выстрелам-собственный-визуальный-язык">Bullet Tracers — придай выстрелам собственный визуальный язык</h2>
+<p><strong>Путь:</strong> <code>Visual systems → Tracers</code>.</p>
+<p><figure><a class="document-image" href="/media/tracers-sources.png" target="_blank" rel="noreferrer"><img src="/media/tracers-sources.png" alt="Bullet Tracers: независимые источники выстрелов" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p>Включай <strong>Own shots</strong>, <strong>Enemy shots</strong> и <strong>Teammate shots</strong> независимо, в любой комбинации. Для каждого источника предусмотрен собственный цвет. По умолчанию функция выключена, в том числе после загрузки старого профиля.</p>
+<table>
+<thead>
+<tr>
+<th>Материал</th>
+<th>Визуальное представление</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Flat</strong></td>
+<td>Чистый сплошной луч.</td>
+</tr>
+<tr>
+<td><strong>Textured</strong></td>
+<td>Движущиеся процедурные полосы интенсивности.</td>
+</tr>
+<tr>
+<td><strong>Wireframe</strong></td>
+<td>Контурное представление луча.</td>
+</tr>
+<tr>
+<td><strong>Additive</strong></td>
+<td>Яркое аддитивное смешивание.</td>
+</tr>
+<tr>
+<td><strong>Pulse</strong></td>
+<td>Пульсирующий акцент.</td>
+</tr>
+<tr>
+<td><strong>Glow</strong></td>
+<td>Светящийся ореол вокруг линии.</td>
+</tr>
+<tr>
+<td><strong>Dashed</strong></td>
+<td>Пунктирная траектория.</td>
+</tr>
+</tbody></table>
+<p><figure><a class="document-image" href="/media/tracers-pulse.png" target="_blank" rel="noreferrer"><img src="/media/tracers-pulse.png" alt="Настройка внешнего вида трасеров Pulse" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p>Дополнительные настройки: время жизни <strong>0,1–5 с</strong>, толщина <strong>0,5–6 px</strong>, прозрачность, плавное затухание, маркеры концов, предел дистанции <strong>10–1500 м</strong> и лимит истории <strong>8–256</strong> лучей. Для применимых материалов доступны радиус свечения и скорость эффекта. Опциональное распознавание союзников по цвету дополняет SA-MP team ID; ID 255 означает отсутствие команды.</p>
+<p>Трасеры наблюдают уже обрабатываемые игрой результаты попаданий и обновление снайперских пуль. <strong>Сам модуль Tracers не добавляет лучевых запросов или сетевого трафика и не меняет результат попадания.</strong> Это утверждение относится к Tracers, а не ко всем остальным функциям чита. Отображается только стрельба, реально обработанная клиентом. Буфер ограничен, просроченные лучи удаляются, геометрия обрезается по экрану и ближней плоскости. Захват выстрелов в живой SA-MP-сессии ещё требует проверки.</p>
+<h2 id="world-objects-настрой-окружение">World &amp; Objects — настрой окружение</h2>
+<p><strong>Путь:</strong> <code>Visual systems → World / Objects</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Aspect Ratio</strong></td>
+<td>Меняет локальный параметр соотношения сторон; значение 0,5–2. В унаследованной синхронизации также есть связанная обработка.</td>
+</tr>
+<tr>
+<td><strong>Damage Informer</strong></td>
+<td>Выводит рассчитанный по оружию индикатор урона на позиции события Bullet Sync; размер текста, цвет и время 0,1–10 с настраиваются. Это не подтверждение фактически списанного сервером HP.</td>
+</tr>
+<tr>
+<td><strong>FPS Funcs</strong></td>
+<td>Главный переключатель группы FPS-функций.</td>
+</tr>
+<tr>
+<td><strong>FPS Unlock</strong></td>
+<td>Включает унаследованную правку ограничения FPS в совместимой версии SA-MP.</td>
+</tr>
+<tr>
+<td><strong>FPS Boost</strong></td>
+<td>Применяет предусмотренные кодом упрощения, включая отключение сглаживания ImGui. Конкретная прибавка FPS не измерена и не обещается.</td>
+</tr>
+<tr>
+<td><strong>Fake FPS</strong></td>
+<td>Меняет передаваемые статистические данные в заданном диапазоне Min / Max FPS. Не ускоряет отрисовку.</td>
+</tr>
+<tr>
+<td><strong>Weather Changer</strong></td>
+<td>Принудительно устанавливает локальную погоду по ID 0–20.</td>
+</tr>
+<tr>
+<td><strong>Time Changer</strong></td>
+<td>Устанавливает локальный час 0–23.</td>
+</tr>
+<tr>
+<td><strong>No Drugs Effect</strong></td>
+<td>Отключает предусмотренный кодом визуальный эффект опьянения.</td>
+</tr>
+<tr>
+<td><strong>Render objects</strong></td>
+<td>Включает ESP объектов из доступного GTA <code>CObject</code>-пула, включая переданные клиенту SA-MP-объекты.</td>
+</tr>
+<tr>
+<td><strong>Object model ID / distance / box</strong></td>
+<td>Отдельные подписи модели, дистанции и ограничивающая рамка; собственный цвет и дальность 10–1500 м. Статические здания из других пулов не входят в эту функцию.</td>
+</tr>
+</tbody></table>
+<p><figure><a class="document-image" href="/media/objects.png" target="_blank" rel="noreferrer"><img src="/media/objects.png" alt="Реальное меню Objects с настройками модели, дистанции и рамки" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><em>Снимок иллюстрирует панель Objects. Персонаж слева — стандартный ESP Preview этой группы страниц, а не визуализация обнаруженных объектов.</em></p>
+<h2 id="tools-профили-и-дополнительные-инструменты">Tools — профили и дополнительные инструменты</h2>
+<p><strong>Путь:</strong> <code>Tools → Profiles / Damager</code>.</p>
+<p><strong>Profiles</strong> сохраняет конфигурацию: прицеливание, оружие, визуальные элементы и их позиции, Radar, Tracers, интерфейс и клавиши. Доступны <strong>Create, Load, Save, Rename, Delete, Reload configs</strong>. Удаление требует отдельного подтверждения в меню. <strong>Reset</strong> сбрасывает всё или выбранную группу: Aimbot, Combat, Player, Visuals, Hotkeys. Старые профили получают значения по умолчанию для отсутствующих новых полей; загрузка включает проверки значений.</p>
+<p><strong>Damager</strong> — унаследованный инструмент отправки событий урона для ближайшего подходящего игрока. Есть общее включение, опциональная задержка 0–1000 мс, Team Protect, Send Bullet Data, Teleport To Player, Custom Weapon ID 0–46 и Custom Damage 1–100. Это агрессивная серверозависимая функция: результат обработки сервером не гарантирован.</p>
+<h2 id="scripts-библиотека-расширений-внутри-меню">Scripts — библиотека расширений внутри меню</h2>
+<p><strong>Путь:</strong> <code>Scripts</code>.</p>
+<p><figure><a class="document-image" href="/media/script-library.png" target="_blank" rel="noreferrer"><img src="/media/script-library.png" alt="Настоящая библиотека Lua и CLEO: фильтр, поиск, зависимости и состояние" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><em>На снимке стенда MoonLoader и CLEO отсутствуют, поэтому управление запуском недоступно; недостающие модули показаны явно. Это реальное состояние интерфейса, а не обещание успешного запуска любого скрипта.</em></p>
+<table>
+<thead>
+<tr>
+<th>Возможность</th>
+<th>Что даёт</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Поиск и фильтры</strong></td>
+<td>Быстрый выбор Lua, CLEO, встроенных или всех скриптов.</td>
+</tr>
+<tr>
+<td><strong>Refresh scripts</strong></td>
+<td>Повторное обнаружение файлов в выделенных каталогах Aura.dev.</td>
+</tr>
+<tr>
+<td><strong>Enable / Disable / Reload</strong></td>
+<td>Явное управление отдельным скриптом через доступный установленный runtime.</td>
+</tr>
+<tr>
+<td><strong>Статусы и ошибки</strong></td>
+<td>Состояние runtime, текущий статус скрипта, зависимости и сохранённая последняя ошибка.</td>
+</tr>
+<tr>
+<td><strong>Lua discovery</strong></td>
+<td><code>.lua</code>, <code>.lu</code>, <code>.luac</code>, имена с пробелами и преобразование путей UTF-8/системная кодировка. Имя должно быть представимо в активной Windows-кодировке.</td>
+</tr>
+<tr>
+<td><strong>MoonLoader bridge 1.3</strong></td>
+<td>Использует установленный <strong>MoonLoader 0.26</strong>; обрабатывает сессии, повторные команды, перезапуск и таймаут подтверждения. Собственный Lua-runtime в ASI не встроен.</td>
+</tr>
+<tr>
+<td><strong>Advisory dependencies</strong></td>
+<td>Проверка известных модулей подсказывает возможные проблемы, но не блокирует загрузку только из-за файлового сканирования.</td>
+</tr>
+<tr>
+<td><strong>Managed CLEO</strong></td>
+<td>Запуск, остановка и перезагрузка <code>.cs</code> через уже установленный <strong>CLEO 4</strong>, включая старый CLEO 4.1. CLEO 5 с API управления поддерживается дополнительно. Скрипты включаются вручную.</td>
+</tr>
+<tr>
+<td><strong>Bundled scripts</strong></td>
+<td><code>ammo-render.lua</code>, <code>aura-render.lua</code>, <code>UnoccupiedCarTP.cs</code> извлекаются без изменения байтов и без перезаписи существующих копий. Автозапуска нет.</td>
+</tr>
+<tr>
+<td><strong>inicfg.lua</strong></td>
+<td>Помощник INI устанавливается только при отсутствии существующего модуля; остальные внешние библиотеки и opcode-плагины устанавливаются отдельно.</td>
+</tr>
+</tbody></table>
+<p>Управляемые Lua-файлы лежат в <code>&lt;game&gt;/Aura.dev/lua/</code>, CLEO — в <code>&lt;game&gt;/Aura.dev/cleo/</code>. Обычный каталог <code>&lt;game&gt;/moonloader/</code> целиком не сканируется. Совместимость произвольного байткода зависит от LuaJIT/runtime. MoonLoader-скрипты выполняются с правами игрового процесса; библиотека не является песочницей. Подробнее: <a href="/docs/lua-api.html">Lua API</a>, <a href="/docs/migration.html">миграция</a>, <a href="/docs/lua-tests.html">ручные Lua smoke tests</a>.</p>
+<h2 id="интерфейс-удобно-настраивать-приятно-возвращаться">Интерфейс — удобно настраивать, приятно возвращаться</h2>
+<p><strong>Путь:</strong> <code>Settings → Menu controls / Hotkeys / Interface</code>.</p>
+<p><figure><a class="document-image" href="/media/interface.png" target="_blank" rel="noreferrer"><img src="/media/interface.png" alt="Настройки интерфейса Aura.dev" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<ul>
+<li><strong>Две темы:</strong> тёплая светлая и графитовая тёмная с малиновым акцентом.</li>
+<li><strong>Два языка:</strong> русский и английский для интерфейса меню.</li>
+<li><strong>Анимации:</strong> подсветка навигации, подчёркивания вкладок, состояния чекбоксов, акценты слайдеров и плавное появление страниц/Preview. Скорость 0,25–3×, есть отключение.</li>
+<li><strong>Размер и положение:</strong> перетаскивание за заголовок, изменение нижним правым углом, числовые размеры, центрирование и сохранение в профиле.</li>
+<li><strong>Стабильный Preview:</strong> зарезервированное место слева, плавная прозрачность и появление без захвата фокуса. Основное меню не должно сдвигаться при переключении панелей.</li>
+<li><strong>Управляемая прокрутка:</strong> горизонтальные сдвиги, включая Shift + колесо, заблокированы; внешние рамки не уходят в пустой фон. Длинные настройки и список скриптов сохраняют вертикальную прокрутку, смена страницы сбрасывает её позицию.</li>
+<li><strong>Hotkeys:</strong> бинды для всех 180 сохраняемых переключателей, включая вложенные фильтры и отдельное оружие. Назначай в <code>Hotkeys → Feature bindings</code> или через шестерёнку у чекбокса. Отдельно сохранены пять оружейных категорий, Auto Bike Spam и Motorbike; клавиша удержания Aim остаётся в Activation.</li>
+<li><strong>Уведомления:</strong> результаты операций с профилями и другие сообщения, в том числе при закрытом меню.</li>
+<li><strong>Menu controls:</strong> <code>Insert</code> открывает/закрывает меню; <strong>Unload Aura.dev</strong> запускает штатную выгрузку плагина.</li>
+</ul>
+<p><figure><a class="document-image" href="/media/hotkeys-features.png" target="_blank" rel="noreferrer"><img src="/media/hotkeys-features.png" alt="Назначение клавиши функции в существующей вкладке Hotkeys" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p>Один бинд переключает функцию один раз за нажатие; можно назначить несколько функций на одну клавишу. Во время чата, открытого меню и захвата клавиши переключения отключены. <code>Esc</code> отменяет назначение, ПКМ по полю или <strong>Clear binding</strong> снимает его. Сохрани профиль, чтобы сохранить бинды. <a href="/docs/feature-hotkeys.html">Подробности и игровая проверка</a>.</p>
+<p><figure><a class="document-image" href="/media/hotkeys-gear.png" target="_blank" rel="noreferrer"><img src="/media/hotkeys-gear.png" alt="Шестерёнка у чекбокса открывает тот же редактор бинда" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<h3 id="watermark-нужные-показатели-в-одной-строке">Watermark — нужные показатели в одной строке</h3>
+<p><figure><a class="document-image" href="/media/watermark.png" target="_blank" rel="noreferrer"><img src="/media/watermark.png" alt="Настоящий горизонтальный Watermark Aura.dev при закрытом меню" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p>Перемещай панель при открытом меню, выбирай свободную позицию или одну из шести привязок: сверху/снизу слева, по центру, справа. После закрытия меню Watermark остаётся пассивным и не перехватывает мышь.</p>
+<p>В <strong>Watermark fields</strong> независимо включаются <strong>12 полей</strong>: тип сборки, FPS, время кадра, состояние подключения SA-MP, локальный Player ID, ping, состояния Aim/ESP/Chams/Glow, число запущенных/найденных Lua-скриптов и длительность сессии плагина. Неизвестные ID/ping показываются как <code>—</code>; реальные 0 мс не подменяются отсутствующим значением. Данные подключения берутся из текущего клиентского состояния, без новых сетевых запросов.</p>
+<p><a id="gallery"></a></p>
+<h2 id="ещё-реальные-снимки-меню">Ещё реальные снимки меню</h2>
+<p>Ниже — дополнительные оригинальные кадры того же DX9-стенда. Малое разрешение относится к проверке меню, а не к мобильной версии самого ASI.</p>
+<details>
+<summary><strong>Targeting и Activation</strong></summary><p><figure><a class="document-image" href="/media/aim-selection.png" target="_blank" rel="noreferrer"><img src="/media/aim-selection.png" alt="Приоритеты и задержки выбора цели" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><em>Target selection: приоритет, удержание цели и задержки.</em></p>
+<p><figure><a class="document-image" href="/media/aim-activation.png" target="_blank" rel="noreferrer"><img src="/media/aim-activation.png" alt="Клавиша активации и пауза при открытом меню" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><em>Activation: клавиша удержания и остановка при открытом меню.</em></p>
+</details><details>
+<summary><strong>Radar, цвета Tracers и поля Watermark</strong></summary><p><figure><a class="document-image" href="/media/radar-labels.png" target="_blank" rel="noreferrer"><img src="/media/radar-labels.png" alt="Параметры подписей радара" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><em>Шрифт, дальность, число подписей и предотвращение наложений.</em></p>
+<p><figure><a class="document-image" href="/media/tracers-additive.png" target="_blank" rel="noreferrer"><img src="/media/tracers-additive.png" alt="Цвета Tracers и образец Additive" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><em>Независимые цвета. Вдоль нижней границы кадра дополнительно нарисован тестовый Additive-луч; это элемент стенда, не игровой выстрел.</em></p>
+<p><figure><a class="document-image" href="/media/watermark-fields.png" target="_blank" rel="noreferrer"><img src="/media/watermark-fields.png" alt="Отдельные поля Watermark" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><em>Настоящие переключатели состава информационной панели.</em></p>
+</details><details>
+<summary><strong>Русский интерфейс при 800 × 600</strong></summary><p><figure><a class="document-image" href="/media/menu-800x600-ru.png" target="_blank" rel="noreferrer"><img src="/media/menu-800x600-ru.png" alt="Player ESP при 800 на 600" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><figure><a class="document-image" href="/media/vehicle-800x600-ru.png" target="_blank" rel="noreferrer"><img src="/media/vehicle-800x600-ru.png" alt="Vehicle ESP при 800 на 600" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><figure><a class="document-image" href="/media/tracers-800x600-ru.png" target="_blank" rel="noreferrer"><img src="/media/tracers-800x600-ru.png" alt="Tracers при 800 на 600" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+<p><figure><a class="document-image" href="/media/watermark-800x600-ru.png" target="_blank" rel="noreferrer"><img src="/media/watermark-800x600-ru.png" alt="Watermark при 800 на 600" loading="lazy"></a><figcaption>Оригинальный DX9-снимок из стенда · демонстрационные данные · без игровой сессии.</figcaption></figure></p>
+</details><p><a id="installation"></a></p>
+<h2 id="установка-и-первый-запуск">Установка и первый запуск</h2>
+<p>Целевая конфигурация проекта — <strong>32-битная GTA: San Andreas 1.0 US, DirectX 9 и совместимая SA-MP-сборка</strong>. Сохранённая инициализация ожидает SA-MP; автономная single-player-версия не заявляется. Совместимость с любой редакцией SA-MP, Definitive Edition, Android или произвольной модифицированной сборкой не подтверждена.</p>
+<ol>
+<li><p>Закрой игру и сохрани резервные копии текущих ASI/скриптов.</p>
+</li>
+<li><p>Подготовь совместимый <strong>ASI Loader</strong>. Для Lua отдельно нужен установленный <strong>MoonLoader 0.26</strong>, для CLEO-скриптов — <strong>CLEO 4</strong>; обновляться до CLEO 5 не требуется. Эти runtime не входят в установщик Aura.dev. Требования отдельных скриптов к опкодам и плагинам остаются в силе; подробности — в <a href="/docs/cleo-runtime.html">документации CLEO</a>.</p>
+</li>
+<li><p>Собери Release по инструкции ниже либо используй проверенный артефакт, полученный от владельца проекта. Этот README не утверждает наличие опубликованного GitHub Release.</p>
+</li>
+<li><p>Из корня репозитория запусти:</p>
+<pre><code class="language-powershell">.\tools\Install-AuraDev.ps1 -GameDirectory &quot;&lt;папка GTA San Andreas&gt;&quot;
+</code></pre>
+<p>Установщик проверяет x86 PE, копирует готовый ASI и мост, создаёт датированные копии заменяемых файлов. Для установки без Lua-моста добавь <code>-SkipLuaBridge</code>. <code>-DebugBuild</code> предназначен для разработки; не устанавливай Release и Debug ASI одновременно.</p>
+</li>
+<li><p>Запусти совместимую игру/SA-MP и нажми <strong>Insert</strong>. Выбери язык, тему и нужные опции, затем сохрани профиль.</p>
+</li>
+<li><p>Для скриптов добавь файлы в выделенные каталоги, нажми Refresh и включи нужные вручную. Обновляй ASI и мост согласованно, затем перезапускай игру.</p>
+</li>
+</ol>
+<p>Ожидаемое расположение установленных файлов:</p>
+<pre><code class="language-text">&lt;game&gt;/
+├── AuraDev.asi
+├── moonloader/
+│   ├── AuraDevBridge.lua
+│   └── lib/inicfg.lua          # только при отсутствии существующего модуля
+└── Aura.dev/
+    ├── lua/                    # управляемые Lua-скрипты, включая bundled/
+    ├── cleo/                   # управляемые CLEO-скрипты, включая bundled/
+    ├── bridge/                 # обмен командами и состоянием
+    └── logs/lua.log            # журнал моста
+</code></pre>
+<h2 id="совместимость-и-честный-статус">Совместимость и честный статус</h2>
+<p>Запись проверки от <strong>1 декабря 2026 года</strong> подтверждает сборку Release/Debug и <strong>28 групп автоматических проверок</strong>, включая 552 случая навигации, 280 случаев карточек, все 180 биндов, реальные клики по редактору, исключение своего транспорта, 40 DX9 Chams и 16 DX9 Glow. Проверены профили, геометрия, действия мыши, прокрутка, Preview, радар, трасеры и выполнение моста с замоканными MoonLoader API. Все 50 встроенных ресурсов Release сверены с исходниками.</p>
+<p><strong>Живая игровая сессия для этой ревизии ещё не проверена.</strong> Стенд не устанавливает игровые хуки. Захват реальных выстрелов, модели в игровом рендерере, курсор SA-MP, runtime скриптов и совместимость с другими плагинами требуют отдельного запуска. Нет заявлений об undetected-статусе, обходе античита, гарантии от бана, универсальной совместимости или измеренном приросте FPS. Использование функций зависит от правил выбранного сервера.</p>
+<p>Проверенный Release: <strong>2 841 600 байт</strong>, SHA-256:</p>
+<pre><code class="language-text">9DBC5060D3F7E64137A581267C8C290391F530C12DB3089EEE5F1071D8EA407B
+</code></pre>
+<p>Полные сведения, предупреждения компилятора, границы тестов и история проверок: <a href="/docs/build-verification.html">docs/build-verification.md</a>. При следующей сборке размер и хеш могут измениться.</p>
+<p><a id="build"></a></p>
+<h2 id="сборка-из-исходников">Сборка из исходников</h2>
+<h3 id="требования">Требования</h3>
+<ul>
+<li>Visual Studio 2022 / Build Tools, <strong>MSVC v143</strong>, компонент Desktop development with C++, Windows SDK.</li>
+<li><strong>DK22Pac Plugin-SDK v1005</strong>, совместимый с GTA:SA 1.0 US и настройкой <code>PLUGIN_SGV_10US</code>. Один номер v1005 не фиксирует точную ревизию upstream.</li>
+<li>Legacy <strong>DirectX 9 SDK</strong> с <code>d3dx9.h</code> и <code>d3dx9.lib</code>.</li>
+<li>Переменные/свойства <strong><code>PLUGIN_SDK_DIR</code></strong>, <strong><code>DIRECTX9_SDK_DIR</code></strong>, указывающие на собственные установки SDK. Пути к игре или рабочей станции в проект не зашиваются; <code>GTA_SA_DIR</code> для выходного каталога не нужен.</li>
+</ul>
+<p>Из Developer PowerShell с настроенными переменными:</p>
+<pre><code class="language-powershell">msbuild &quot;$env:PLUGIN_SDK_DIR\plugin_sa\plugin_sa.vcxproj&quot; /m:1 /t:Build /p:Configuration=Release /p:Platform=Win32
+msbuild &quot;$env:PLUGIN_SDK_DIR\plugin_sa\plugin_sa.vcxproj&quot; /m:1 /t:Build /p:Configuration=zDebug /p:Platform=Win32
+msbuild .\AuraDev.sln /m:1 /t:Build &#39;/p:Configuration=GTASA Release&#39; /p:Platform=x86
+msbuild .\AuraDev.sln /m:1 /t:Build &#39;/p:Configuration=GTASA zDebug&#39; /p:Platform=x86
+</code></pre>
+<p>Результат: <code>artifacts/GTASA/Release/AuraDev.asi</code> и <code>artifacts/GTASA/Debug/AuraDev_d.asi</code>. Release использует <code>/MT</code>, Debug — <code>/MTd</code>. В проекте сохранены Dear ImGui <strong>1.79</strong>, nlohmann/json <strong>3.8.0</strong>, Microsoft Detours <strong>3.0 Build 316</strong>. Логотип, CJ, автомобиль и иконки оружия встроены в ASI: внешний каталог картинок для работы меню не требуется.</p>
+<h3 id="проверки-интерфейса">Проверки интерфейса</h3>
+<pre><code class="language-powershell">msbuild .\tests\ui\AuraUI.Tests.vcxproj /m:1 /t:Build /p:Configuration=Release /p:Platform=Win32
+.\artifacts\tests\ui\AuraUI.Tests.exe &quot;&lt;новый изолированный каталог проверок&gt;&quot;
+</code></pre>
+<p>Стенд использует настоящий ImGui и нативный DX9, создаёт PNG и проверяет сброс устройства без запуска GTA. Для дополнительных проверок настоящего кода моста укажи установленную 32-битную Lua 5.1-совместимую DLL через <code>AURA_TEST_LUA51</code>; MoonLoader API в этих тестах имитируются. Не путай это с тестированием runtime внутри игры.</p>
+<h2 id="навигация-по-проекту">Навигация по проекту</h2>
+<table>
+<thead>
+<tr>
+<th>Путь</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="source-reference" title="локальный исходник">AuraDev.Core/Menu/Menu.cpp <small>(локальный исходник)</small></span></td>
+<td>Актуальные страницы, карточки и пользовательские настройки.</td>
+</tr>
+<tr>
+<td><span class="source-reference" title="локальный исходник">AuraDev.Core/Features/ <small>(локальный исходник)</small></span></td>
+<td>Реализация Aim, Combat, Player, ESP и визуальных эффектов.</td>
+</tr>
+<tr>
+<td><span class="source-reference" title="локальный исходник">AuraDev.Core/Cheat/Config/ <small>(локальный исходник)</small></span></td>
+<td>Конфигурация, сериализация и проверки профилей.</td>
+</tr>
+<tr>
+<td><span class="source-reference" title="локальный исходник">AuraDev.Core/UI/ <small>(локальный исходник)</small></span></td>
+<td>Общие рендереры Preview, темы, локализация и интерфейсные компоненты.</td>
+</tr>
+<tr>
+<td><span class="source-reference" title="локальный исходник">moonloader/ <small>(локальный исходник)</small></span></td>
+<td>Мост MoonLoader и INI-помощник.</td>
+</tr>
+<tr>
+<td><span class="source-reference" title="локальный исходник">tests/ <small>(локальный исходник)</small></span></td>
+<td>Автоматические и ручные проверки.</td>
+</tr>
+<tr>
+<td><span class="source-reference" title="локальный исходник">docs/screenshots/ <small>(локальный исходник)</small></span></td>
+<td>27 исходных PNG-снимков интерфейса и манифест происхождения.</td>
+</tr>
+<tr>
+<td><span class="source-reference" title="локальный исходник">README-WEBSITE-AGENT.md <small>(локальный исходник)</small></span></td>
+<td>Подробный бриф для GPT-6.1 Sol: структура сайта, контент, материалы и критерии готовности.</td>
+</tr>
+</tbody></table>
+<h2 id="авторство-и-распространение">Авторство и распространение</h2>
+<p>Исходные уведомления об авторстве и сторонних лицензиях сохранены в файлах проекта. Во время переработки интерфейса исходники SA-MP/RakNet оставлены без изменений относительно сохранённого baseline; отдельного каталога CAC нет. Это не отменяет уже существующих сетевых функций исходного проекта.</p>
+<p>Единая лицензия, разрешающая свободное распространение всего набора компонентов, этим README не устанавливается. Перед публикацией бинарников, сторонних скриптов и игровых материалов проверь соответствующие права и лицензии; происхождение графики описано в <a href="/docs/materials.html">assets/README.md</a>. Aura.dev не заявляет официальной связи с разработчиками GTA, SA-MP, MoonLoader или CLEO.</p>
+</article></main></body></html>
