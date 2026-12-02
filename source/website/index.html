@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e0e11" />
+    <title>Aura.dev — твой стиль. Твой San Andreas.</title>
+    <meta name="description" content="Aura.dev — ASI-чит для GTA: San Andreas / SA-MP. Изучи прицеливание, ESP, визуальные эффекты, реальные снимки меню и руководство по установке." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aura.dev" />
+    <meta property="og:title" content="Aura.dev — твой стиль. Твой San Andreas." />
+    <meta property="og:description" content="Гибкое прицеливание, ESP, визуальные эффекты и библиотека скриптов. Настрой San Andreas под свой стиль." />
+    <meta property="og:locale" content="ru_RU" />
+    <link rel="icon" type="image/png" href="%BASE_URL%media/aura.png" />
+    <script>
+      try {
+        const theme = localStorage.getItem('aura.website.theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,8 +1,75 @@
 # Build and deployment verification
 
-Verification performed on 2026-12-01 from the AuraDev working copy with the installed Windows build tools and an external Plugin-SDK v1005 distribution. No toolchain, game, SDK, or temporary-dependency path is written into the project configuration.
+This log records verification runs on 2026-12-01 and 2026-12-02 from the AuraDev working copy with the installed Windows build tools. The plugin additionally uses an external Plugin-SDK v1005 distribution. No toolchain, game, SDK, or temporary-dependency path is written into the project configuration.
 
-## Latest verification: universal feature hotkeys and occupied-vehicle exclusion
+## Latest portable loader verification — 1.1.2, 2026-12-02
+
+Production package: `artifacts/loader/portable/AuraDev.Loader.exe`, **3,468,288 bytes**, SHA-256 **`C0704AC653945BABC6BCC380C795E8E1080BA4B91F81EDDEAB759F53A0D1AE45`**. The payload remains `5BEFDA3F8B316461B5F704F39E729513BD3527AF4B05495C41ED0E0205A8CA10`.
+
+**20 native groups and 11 real UI groups passed.** The new UI case types valid-looking credentials with no account, clicks Sign in and presses Enter, then confirms that no data directory, account, session or payload was created. The test binary separately provisions an isolated fixture and verifies real existing-account sign-in, logout, incorrect-password rejection and subsequent login. Account creation is compiled only under `AURA_LOADER_TESTS`; the production binary has no registration branch and its scan finds none of the removed registration labels or fixture credentials. Legacy-record migration, throttling, integrity and inert-process loading checks still pass.
+
+**42 native captures** at 100%, 150% and 200% include unconfigured access in night/RU and day/EN palettes instead of registration. Capture provenance: `docs/screenshots/loader/v1.1.2/manifest.json`. DPI, single-border, cursor, keyboard focus and password reveal regressions still pass. The exact packaged EXE opens/closes normally, rejects test arguments and retains its checked PE hardening flags. No installed game files were changed; live GTA/SA-MP late-loading remains unverified. Existing local account records are preserved; no online account service or production issuing utility is claimed.
+
+## Portable loader verification — 1.1.1, 2026-12-02
+
+Production package: `artifacts/loader/portable/AuraDev.Loader.exe`, **3,470,848 bytes**, SHA-256 **`9E63C9211078FE7CA17D6E85DBAB112E4197E95C4E8BA0FC5829E981643ABD1E`**. Its embedded Release payload remains `5BEFDA3F8B316461B5F704F39E729513BD3527AF4B05495C41ED0E0205A8CA10`; the existing CNG signing key/fingerprint and hardening remain in place.
+
+**20 native groups and 10 real UI interaction groups passed**, plus native DPI-transition and packaged-production-window smoke checks. The original double border was reproduced before the fix in a real DX11 capture with ImGui navigation highlighting enabled (`artifacts/loader/visual-input-before/login-focused.png`). The corrected renderer is checked for one outer accent edge in actual GPU pixels, full 42 px input geometry and 17/13 px body/caption fonts. Tab focus, password typing and reveal pass. WAIT and APPSTARTING cursors are deliberately injected, then the field/background/button/header cursor is checked through WM_SETCURSOR. The in-game ImGui backend and OS cursor scheme were not edited.
+
+**42 final native captures**, fourteen states at each of 100%, 150% and 200%, include focused login/password, keyboard focus in the day palette and password reveal. Focused regression captures explicitly force ImGui's navigation-highlight state, which is recorded in provenance. Capture hashes and production/test EXE hashes are recorded in `docs/screenshots/loader/v1.1.1/manifest.json`. Actual font sizes are 17/13/27/22 reference pixels for body/captions/headings/wordmark. Window dimensions remain 392 × 484.
+
+The production binary rejects test commands and contains no fixture credentials. Its packaged copy opens/closes normally, and the build checks CFG/ASLR/DEP/dependent load flags. Existing auth/resource/fixture-load regressions still pass. No installed game files were changed; **live GTA/SA-MP late-loading remains unverified**. The older package records below are retained as history.
+
+## Portable loader verification — 1.1.0, 2026-12-02
+
+The completed production package is `artifacts/loader/portable/AuraDev.Loader.exe`, **3,470,336 bytes**, SHA-256 **`981BB617D69D9CF75AD751D994597DDA6895E443E867A2FCBF4E8B23DDA4ECF4`**. The embedded Release is unchanged: SHA-256 `5BEFDA3F8B316461B5F704F39E729513BD3527AF4B05495C41ED0E0205A8CA10`. This supersedes the initial loader package below; the interrupted hardening work has now been built and checked.
+
+**20 native groups and 7 real ImGui interaction groups passed.** The new checks cover signed manifest/key/signature/payload/brand tampering, persisted lockout in a fresh process, expired-lockout reset, v1 account migration, exact protected-ACL user/SYSTEM identities, hard-link rejection and fail-closed corrupt-cache handling with explicit recreation. The inert x86 LoadLibrary fixture, stale-target/hash rejection and duplicate-load checks still pass; no real cheat was loaded by these tests.
+
+The native smoke check rendered 24 frames and exercised **100 → 150 → 200 → 100% DPI changes while the window was running**, checking rebuilt font size/ellipsis glyphs, client/render-target dimensions and swapchain resizing. UI checks cover account creation, logout, failed/successful login, long-status truncation/Refresh, theme/language changes and native drag hit testing. **30 final native screenshots** cover ten fixture states at 100%, 150% and 200%; all were visually reviewed in contact sheets, with full-size long-error and long-account captures additionally inspected. Capture provenance and SHA-256: `docs/screenshots/loader/v1.1/manifest.json`. Captures come from the separate test build using the shared `App::Draw`, not test commands in the production binary.
+
+The actual packaged production EXE was opened and closed normally. Its self-test command was rejected without creating an output directory. A production-binary scan confirmed that all test command names and fixture passwords are absent. The PE/load configuration contains ASLR, DEP, CFG and dependent load flag `0x800`; the project uses static CRT. The portable folder contains exactly `AuraDev.Loader.exe`, `README.txt` and `LICENSE.imgui.txt`.
+
+Resource-manifest signing uses ECDSA-P256/SHA-256. Public-key SHA-256: `68f6346de77f3523de18b115982fd69451f5368bd7cefffa7b35e9c22b119a8f`. The private key remains in the build user's non-exportable Windows CNG key store. This is **resource signing, not an Authenticode signature of the EXE**. The local account and embedded/cached DLL remain recoverable/bypassable by a user controlling the machine; no online licensing or absolute anti-extraction claim is made.
+
+All six protected SA-MP/RakNet source hashes remain unchanged. **Live GTA/SA-MP late-loading has not been tested** and no installed game files were modified. See `artifacts/loader/build-verification.json`, `artifacts/loader/completion.json` and [loader behavior and limits](loader.md).
+
+## Initial portable loader verification — 2026-12-02
+
+Built the separate native **Win32/x86** loader with MSVC v143 and the Windows SDK. The single portable EXE is `artifacts/loader/portable/AuraDev.Loader.exe`, **3,508,224 bytes**, SHA-256 **`189FE99512AFDFAE00D8879E9536035C1F3551F7B86C83B78FFC9A7BF584A75F`**. The packaged copy matches the tested executable. Its embedded payload is the unchanged verified Release below, SHA-256 `5BEFDA3F8B316461B5F704F39E729513BD3527AF4B05495C41ED0E0205A8CA10`.
+
+**13 native groups and 4 real ImGui interaction groups passed**. Native checks include DPAPI persistence/tampering, correct and incorrect passwords, retry delay, PE/hash validation, Unicode cache extraction/repair, stale process identity, actual LoadLibraryW into an inert x86 fixture and duplicate-load detection. The interaction checks enter credentials and click Create account, Sign out and Sign in, including an incorrect-password case. The native window/swapchain smoke check rendered 24 frames, and the final packaged EXE passed the same smoke check.
+
+**18 real native UI captures** cover six fixture states at 100%, 150% and 200% scaling. Login, first-run account creation and the day/night Launch screens were visually inspected. The renderer is the pinned upstream ImGui 1.79 DX11 backend with hardware rendering in this verification; the existing in-game DX9 renderer is unchanged. Capture hashes/provenance: `docs/screenshots/loader/manifest.json`. Build/test record: `artifacts/loader/build-verification.json`.
+
+The EXE uses a static C++ runtime and contains its logo, icon and DLL. Its account is **local**, not a server-backed subscription or license check. The six protected SA-MP/RakNet source files remain unchanged. The loader adds no workstation paths; the exact embedded older Release retains eleven existing UTF-16 assert-source strings containing compilation paths. Those inherited strings are explicitly accounted for rather than modifying the verified payload. No installed game files were changed, and **live GTA/SA-MP late-loading has not been tested**. See [loader behavior and limits](loader.md) and [the loader agent instructions](../README-LOADER-AGENT.md).
+
+## Latest plugin verification: sided keys, precise Air Break and Aura Render
+
+On **2026-12-02**, Release, Debug and the native UI harness built successfully with MSVC v143 and the previously verified external Plugin-SDK/DirectX SDK. The initial environment pointed at an SDK checkout without compiled libraries; the build used the existing external compiled SDK instead. No SDK/workstation/game path was added to source or project files. Logs and records: `artifacts/airbreak-render-*-build.log`, `artifacts/airbreak-render-build-results.json`, `artifacts/airbreak-render-tests.log`, `artifacts/airbreak-render-test-results.json`.
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| `artifacts/GTASA/Release/AuraDev.asi` | 2,827,264 | `5BEFDA3F8B316461B5F704F39E729513BD3527AF4B05495C41ED0E0205A8CA10` |
+| `artifacts/GTASA/Debug/AuraDev_d.asi` | 7,614,976 | `38154DDCFACF3DC4629B62CF1603B9D21BC840FBC1A846E81CA6AB3D6E30B827` |
+| `artifacts/tests/ui/AuraUI.Tests.exe` | 2,827,776 | `4D6257D1499CFE30BE4DAA3979BBAF32FC8CC1A0013F413D302D46BCD303FF2B` |
+
+All three artifacts are PE32/x86. **34 test groups passed without skips**, retaining 552 navigation cases, 280 compact card cases, 180 feature bindings, occupied-vehicle checks, 40 native DX9 Chams and 16 Glow cases. New coverage includes:
+
+- six physical modifier keys decoded from scan/extended flags, both orders of simultaneous sides, generic legacy state, blocked edges, real editor captures while the opposite side is held, and profile persistence;
+- 0.1 units/second at 30/60/144/240 FPS, precise accumulation at large coordinates, diagonal normalization, stall/negative time limits, vertical/fast/slow multipliers, 64 combinations of original physics bits, fractional profiles, bounds and old-speed migration;
+- execution of the actual bundled Render source in a real external Lua 5.1 runtime with stubbed game/ImGui calls: all 76 settings, independent keycard, chainsaw save/reload, object attachment handles, sparse object tables, corrected shotgun models, master/category/all controls, corner X, blocked keyboard X, cursor/font cleanup, no per-frame saves and explicit save retry;
+- the actual Lua `OnDrawFrame` through a native ImGui adapter, full/800×600 display and child-content bounds, and a resolution change while the window is open. The first capture run found an offscreen position after resizing; production code now recenters on resolution changes and the final run passes.
+
+**31 unmodified PNG captures** were copied into `docs/screenshots/`: 29 native CMenu captures plus two actual Lua layout captures through the adapter. The new Air movement, physical-key popup and Render captures were visually inspected. The manifest records dimensions, SHA-256 and the distinction between native CMenu and Lua adapter/game/INI fixtures. These are not live GTA or actual MoonLoader-backend captures.
+
+All **50 embedded Release resources** match the current source bytes, including Render SHA-256 `F2A9D6C47835C5860CE26FDCE20BB8E52841920CBB5C09BC80A53FE3482A7D4C`. All 76 original INI item keys are preserved. The other two bundled scripts, six protected SA-MP/RakNet files, fifteen installed runtime/plugin files and MoonLoader bridge remain unchanged. A scan of **104** source/project/test/tool files found no embedded workstation/game/SDK paths. Final record: `artifacts/airbreak-render-final-verification.json`.
+
+While GTA was closed, the verified Release and managed `Aura.dev/lua/bundled/aura-render.lua` were installed after hash-verified backups. Both backup suffixes are **`20261202-005014-353.bak`**. The previous ASI is `9DBC5060…`; the previous script is `F44DEB88…`. Staged, artifact and installed hashes agree. The initial .NET file-replacement call failed before changing either target; both targets, staged files and backups were re-read and verified before completing replacement with the native Windows operation. `rend.ini`, all protected runtimes and the bridge remain unchanged. Debug was not installed. Record: `artifacts/airbreak-render-deployment.json`.
+
+No live GTA/SA-MP session was run. Tests validate shared movement/physics-state helpers and Lua/menu logic, not GTA collision resolution, actual SA-MP input messages, server position correction or MoonLoader's renderer. The [in-game movement/Render checklist](air-movement-render.md#validation-boundaries) and [physical-key/vehicle checklist](feature-hotkeys.md#verification) still apply. CLEO 4 remains the baseline, CLEO 5 optional, and MoonLoader separate. Existing conversion/deprecation/macro and Debug Detours PDB warnings remain non-fatal.
+
+## Previous verification: universal feature hotkeys and occupied-vehicle exclusion
 
 On 2026-12-01, Release, Debug and the isolated native UI harness built successfully with the existing external Plugin-SDK and DirectX SDK configuration. No workstation, game or SDK path was embedded in project/source files. Build logs: `artifacts/hotkeys-vehicle-release-build.log`, `artifacts/hotkeys-vehicle-debug-build.log`, `artifacts/hotkeys-vehicle-ui-build.log`; test log: `artifacts/hotkeys-vehicle-tests.log`.
 

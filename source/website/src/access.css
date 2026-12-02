@@ -1,0 +1,7 @@
+.access-section{padding-top:112px;padding-bottom:100px;border-top:1px solid var(--border)}
+.access-section h2{max-width:800px}.access-section .section-description{max-width:650px}
+.access-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin:42px 0 34px}
+.access-steps li{display:flex;flex-direction:column;align-items:flex-start;gap:13px;padding:26px 0;border-top:1px solid var(--border)}
+.access-steps svg{color:var(--accent)}.access-steps strong{font-size:17px}.access-steps span{font-size:14px;color:var(--muted);max-width:310px;line-height:1.8}
+.access-unavailable{font-size:13px;color:var(--muted);max-width:650px;line-height:1.8;padding:18px 0;border-top:1px solid var(--border)}
+@media(max-width:700px){.access-section{padding-top:70px;padding-bottom:64px}.access-steps{grid-template-columns:1fr;gap:0;margin:27px 0}.access-steps li{padding:22px 0}.access-steps span{max-width:100%}}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.ssr/
+public/media/
+public/docs/
+public/licenses/
+test-results/
+playwright-report/
+.env.local
+.env.*.local

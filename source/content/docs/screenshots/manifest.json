@@ -1,0 +1,269 @@
+﻿{
+    "schemaVersion":  1,
+    "capturedOn":  "2026-12-02",
+    "kind":  "native-menu-capture",
+    "renderer":  "Dear ImGui and native Direct3D 9",
+    "captureSource":  "29 native CMenu captures and 2 actual Lua OnDrawFrame captures through a legacy-ImGui adapter",
+    "sourceDirectory":  "artifacts/tests/ui/airbreak-render-20261202-004857-045",
+    "gameSession":  false,
+    "previewData":  "Demonstration entities, runtime and script INI/game fixtures; no live game session",
+    "modified":  false,
+    "notes":  [
+                  "Original PNG bytes copied without cropping, resizing, retouching or generated overlays.",
+                  "Aura Render captures execute the actual bundled Lua layout through a native ImGui adapter, not the real MoonLoader backend. They are not in-game screenshots.",
+                  "Vehicle/player Chams and Glow in the menu preview approximate the game effects.",
+                  "tracers-additive.png includes a separate native additive test ray along the bottom edge.",
+                  "The script-library capture deliberately shows unavailable runtimes and advisory missing dependencies.",
+                  "Feature binding captures show LShift; Air movement captures show a real 0.10 units/s setting."
+              ],
+    "files":  [
+                  {
+                      "file":  "aim-activation.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  104828,
+                      "sha256":  "D7501E997ED86394415B54A5590CCEE54A15F8399CCF2049AC2C7FF5036091AB",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "aim-preview.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  110278,
+                      "sha256":  "CA384243EC2052B73FE0D222DDCDCC262A4AC3E79ED0219505846E2B22F617F1",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "aim-selection.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  111084,
+                      "sha256":  "5EB2FECC1929C73B77689B3218078A5D4175A0A3D8660B3FE8A5A7DD200CD0BA",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "air-movement.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  75510,
+                      "sha256":  "AF0C53FC6430DF530A8EA7BEC560C6DA3E888B67CB74B16CC25170FAF36DABCC",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "air-movement-800x600-ru.png",
+                      "width":  800,
+                      "height":  600,
+                      "bytes":  52891,
+                      "sha256":  "0221D53E3E18A0C544CB0BF993ABC83AEA9EED67EA8717C0CAA4DF1AD62D6278",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "aura-render.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  60153,
+                      "sha256":  "DF63A13F8DCD3010F2046C21E1892AF23E5F6C8AEA8BFE4CC02B5BD2F49B5E2E",
+                      "captureSource":  "tests/ui/RenderMenuCapture.h; actual Lua OnDrawFrame through native ImGui adapter; game/INI fixtures"
+                  },
+                  {
+                      "file":  "aura-render-800x600-ru.png",
+                      "width":  800,
+                      "height":  600,
+                      "bytes":  56350,
+                      "sha256":  "F509676560F48BB0515410144D492643274A7E0ACDFB97B3291CBD0BF3CCB7C3",
+                      "captureSource":  "tests/ui/RenderMenuCapture.h; actual Lua OnDrawFrame through native ImGui adapter; game/INI fixtures"
+                  },
+                  {
+                      "file":  "hotkeys-800x600-ru.png",
+                      "width":  800,
+                      "height":  600,
+                      "bytes":  45594,
+                      "sha256":  "D1643DE0BF656ABF42C879A19062E8514147B8AA1089AAB8D5B4084E05236AC8",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "hotkeys-features.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  77202,
+                      "sha256":  "2BF97D57BABC04D5AE97CDF6C68551A871A8908E4B4C740F04FA17116A0CDA7C",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "hotkeys-gear.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  136188,
+                      "sha256":  "F65E7FECB392D8F469C26C0407A672C74AA289625ED1F9B3B2EA69EFFD32F7D4",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "hotkeys-gear-800x600-ru.png",
+                      "width":  800,
+                      "height":  600,
+                      "bytes":  77001,
+                      "sha256":  "3A1E8738B6F6BB779D64314E935241AC4E2F78E408C83EE94647BFCFF7C26B61",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "interface.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  57469,
+                      "sha256":  "7D2326120E29DA2FBC2D567DBAA21992C3790BF7311BF8FA0642E519A50DE0E6",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "menu-800x600-ru.png",
+                      "width":  800,
+                      "height":  600,
+                      "bytes":  70219,
+                      "sha256":  "E3113CEB8CB79AA3615D69AAD2008C7F626D70233CF3841BD04A5CC38C5914B2",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "menu-day.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  120456,
+                      "sha256":  "636127FE4CD10007D37EC61EB294198F3FF0D0007EC61E9350923745BB8D626B",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "menu-night-ru.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  119243,
+                      "sha256":  "522D77DFBDE9B13562E8DFB1E0D80CEFFE842220B06DC4022B89458662655752",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "objects.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  124842,
+                      "sha256":  "08E8DA721E45EF60BE00EE0501279A8242FB1E2F9BFF061A05F000322E5B575E",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "quarter-bars.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  120276,
+                      "sha256":  "D5AB88B37CBE634F81F707B29C9DC8B21BDFFCE0E90FF1199B2A17DA81D364A9",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "radar-2d.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  102607,
+                      "sha256":  "0F62B5BC140ABEBB5095B67D8E0B1A57F8D94A543C7827E0FB9ED7277B3EA005",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "radar-labels.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  101815,
+                      "sha256":  "E8B8B47BB2E45A5E3EA89CE4D1FB9F7E57B96D317B31E1B7A1FAAB4CF20E8B11",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "script-library.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  83567,
+                      "sha256":  "F299CA7B0DD12F0232C018EA1924826F6AC2DFC234CBD2139D70D5669658B782",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "tracers-800x600-ru.png",
+                      "width":  800,
+                      "height":  600,
+                      "bytes":  65468,
+                      "sha256":  "7F7477C6E370849C31771AF482C9BA83EC8FEB501CBC72AEA21FCDC8F34F69F2",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "tracers-additive.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  96419,
+                      "sha256":  "AC610A4FE7CA155049E687E0A60B17E7279DBC3852BA0A5FFE9BB23EC5C4EEE3",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "tracers-pulse.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  92419,
+                      "sha256":  "EF8D075867CD2F6B90CFDC88F534B1F8522EEF6A7CAB1AA401ED6ED2AE6E630B",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "tracers-sources.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  103038,
+                      "sha256":  "E039B3FDAF9D22A1413B58B88CFC16632F97598CD455DD51356D1A07BFB36D21",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "vehicle-800x600-ru.png",
+                      "width":  800,
+                      "height":  600,
+                      "bytes":  86680,
+                      "sha256":  "492837C27CFF2BCF5671A9F9CB612476EEC531EFAEAB1E752D7035E68E14C074",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "vehicle-effects.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  153873,
+                      "sha256":  "1CA275A8C8A4CB4A7B5593E7EA37B237B2535E00093696EA6CB904EE9EEA8E2D",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "vehicle-preview.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  147539,
+                      "sha256":  "E6C3E077B1404E0B5743880D9053EA1F034EA3E84AFEEA64A69292C57EBCEAA0",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "watermark.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  15956,
+                      "sha256":  "33E9640516DCDE75852F4C64B4B686685C8AD9370C5C00064B2D5E43C4B6F0EA",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "watermark-800x600-ru.png",
+                      "width":  800,
+                      "height":  600,
+                      "bytes":  14645,
+                      "sha256":  "E3AAA84EE53BCDAFCC66B442AF111EFCF0471373B0E50E1C154A5863C820BB49",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "watermark-fields.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  65552,
+                      "sha256":  "F1BBF8C4E9E940D1FBE8FCB60027608B22FEB6ECC9FF89586D3BAD8E6FD9977B",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  },
+                  {
+                      "file":  "weapon-card.png",
+                      "width":  1280,
+                      "height":  720,
+                      "bytes":  107184,
+                      "sha256":  "00F58521EC69220F63BF3FFB48BB3799EE99049BAB899D7376AF1831767BF57E",
+                      "captureSource":  "tests/ui/main.cpp::Capture; native CMenu"
+                  }
+              ]
+}

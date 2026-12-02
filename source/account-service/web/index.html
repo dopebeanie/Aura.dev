@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0e0e11">
+  <title>Aura.dev — личный кабинет</title>
+  <link rel="icon" href="/account/aura.png" type="image/png">
+  <link rel="stylesheet" href="/account/style.css">
+  <script src="/account/app.js" defer></script>
+</head>
+<body>
+  <main class="account-shell">
+    <header class="account-header">
+      <a class="brand" href="https://dopebeanie.github.io/Aura.dev/" aria-label="Aura.dev"><img src="/account/aura.png" width="32" height="32" alt=""><span>AURA<span class="accent">.DEV</span></span></a>
+      <div class="preferences"><button id="language" class="quiet" type="button" aria-label="Switch to English">EN</button><button id="theme" class="quiet" type="button" data-text="theme">Светлая тема</button></div>
+    </header>
+    <section class="account-card" aria-labelledby="account-title">
+      <p class="eyebrow" data-text="eyebrow">ТВОЙ ДОСТУП К AURA.DEV</p>
+      <h1 id="account-title" data-text="title">Добро пожаловать.</h1>
+      <p id="intro" class="muted" data-text="intro">Войди в аккаунт или используй приглашение.</p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="auth" hidden>
+        <div class="tabs" role="group" aria-label="Авторизация" id="tabs">
+          <button type="button" id="login-tab" aria-pressed="true" data-text="login">Вход</button>
+          <button type="button" id="register-tab" aria-pressed="false" data-text="register">По приглашению</button>
+        </div>
+        <form id="auth-form">
+          <label for="username" data-text="username">Логин</label>
+          <input id="username" name="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]{3,32}" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="username-hint">
+          <p class="hint" id="username-hint" data-text="usernameHint">3–32 символа: латинские буквы, цифры и _.</p>
+          <label for="password" data-text="password">Пароль</label>
+          <div class="password-field"><input id="password" name="password" type="password" required minlength="12" maxlength="128" autocomplete="current-password" aria-describedby="password-hint"><button id="reveal" type="button" class="quiet" aria-pressed="false" data-text="show">Показать</button></div>
+          <p class="hint" id="password-hint" data-text="passwordHint">От 12 до 128 символов. Используй уникальный пароль.</p>
+          <div id="invite-field" hidden>
+            <label for="invite" data-text="invite">Invite-код</label>
+            <input id="invite" name="invite" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="64" placeholder="AURA-…" aria-describedby="invite-hint">
+            <p class="hint" id="invite-hint" data-text="inviteHint">Один код — один аккаунт. Приглашение выдаёт владелец доступа.</p>
+          </div>
+          <button class="primary" id="submit" type="submit" data-text="signIn">Войти</button>
+        </form>
+      </div>
+      <section id="cabinet" hidden aria-labelledby="cabinet-title">
+        <div class="member"><span class="member-mark" aria-hidden="true"></span><div><p class="hint" data-text="signedIn">ТЫ ВОШЁЛ КАК</p><h2 id="cabinet-title"></h2></div></div>
+        <div class="release"><span class="release-icon" aria-hidden="true">↓</span><div><h3>AuraDev Loader</h3><p class="muted">1.1.2 · Windows · x86 · Portable EXE</p></div></div>
+        <button class="primary" id="download" type="button" data-text="download">Скачать лоадер</button>
+        <p class="hint" data-text="loaderNote">Веб-аккаунт открывает скачивание. Лоадеру 1.1.2 отдельно нужен ранее настроенный локальный аккаунт.</p>
+        <button class="quiet signout" id="logout" type="button" data-text="signOut">Выйти из аккаунта</button>
+      </section>
+      <noscript>Для входа включи JavaScript. Пароли не сохраняются в браузерном хранилище.</noscript>
+    </section>
+    <footer><a href="https://dopebeanie.github.io/Aura.dev/" data-text="back">← Вернуться на сайт</a><p data-text="privacy">Сохраняем логин, защищённую проверку пароля и cookie сессии. Инвайт привязывается к аккаунту. Для удаления или восстановления доступа обратись к тому, кто выдал приглашение.</p></footer>
+  </main>
+</body>
+</html>

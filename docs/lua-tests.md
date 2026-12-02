@@ -10,3 +10,5 @@ Run these tests only in a backed-up GTA: San Andreas installation with the compa
 6. Remove the test scripts from `<game>/Aura.dev/lua/` after testing. Do not put the intentional error test in MoonLoader's auto-start `moonloader/` directory.
 
 These are manual in-runtime tests. The MoonLoader 0.26.5-beta test installation is available, but the game has not yet been launched with Aura.dev and none of these tests have been executed.
+
+`aura-render-checks.lua` is an automated fixture invoked by the native UI suite with `AURA_TEST_LUA51` pointing to an external Lua 5.1 runtime. It executes the actual bundled Render source with stubbed MoonLoader/ImGui calls and checks all 76 switches, save/reload, title-bar and keyboard close behavior, blocked input, independent keycard, attachment handles, cleanup and save-error retry. Do not install this fixture in a live game. `tests/ui/RenderMenuCapture.h` separately calls the actual Lua `OnDrawFrame` through a native ImGui adapter to verify layout and capture PNGs; it uses game/INI fixtures and does not validate the real MoonLoader backend.
